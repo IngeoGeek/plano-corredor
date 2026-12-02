@@ -1,6 +1,6 @@
 /* Vidal RB · maqueta 3D del pozo PAD1 y los mantos de más de 1 m. Único archivo que se edita a mano. */
 self.PLANO = {
-  version: 6,
+  version: 7,
   titulo: 'Vidal RB · Pozo PAD1',
   subtitulo: 'Mantos de carbón de más de 1 m · línea de sección L-0 · predio Vidal (Río Blanco), contrato FHD-161',
   color: '#014f7d',
@@ -13,7 +13,19 @@ self.PLANO = {
   archivos: { modelo: 'plano_relieve.glb', modelo_iphone: 'plano_relieve.usdz', plano2d: 'plano.jpg', poster: '' },
   etiquetas: [
     { archivo: 'etiquetas/mantos.csv', campo: 'nombre', grupo: 'Subafloramiento de mantos > 1 m', color: '#1c252b' },
-    { archivo: 'etiquetas/pozos.csv', campo: 'nombre', grupo: 'Pozos', color: '#b23a1c' }
+    { archivo: 'etiquetas/pozos.csv', campo: 'nombre', grupo: 'Pozos', color: '#b23a1c' },
+    { archivo: 'etiquetas/pozos_propuestos.csv', campo: 'nombre', grupo: 'Pozos propuestos', color: '#1559a8' },
+    { archivo: 'etiquetas/trincheras_propuestas.csv', campo: 'nombre', grupo: 'Trincheras propuestas', color: '#b85400' }
+  ],
+  // Tablas del rótulo: se leen de los CSV de la carpeta propuesta/. Para actualizar, reemplaza el CSV con las mismas columnas.
+  tablas: [
+    { titulo: 'Pozos propuestos', archivo: 'propuesta/pozos_propuestos.csv', clave: 'pozo', encabezado: 'Pozo', color: '#1559a8',
+      columnas: [['n_mantos', 'Mantos', 'n'], ['bloques_cortados', 'Bloques'], ['cruza_falla', 'Falla'], ['ganancia_m3', 'Ganancia (m³)', 'n']],
+      detalle: 'mantos', detalle_prefijo: 'Corta: ',
+      nota: 'Todos de 100 m de profundidad. Falla: el pozo cruza una falla y pasa de un bloque a otro.' },
+    { titulo: 'Trincheras propuestas', archivo: 'propuesta/trincheras_propuestas.csv', clave: 'manto', encabezado: 'Manto', color: '#b85400',
+      columnas: [['bloque', 'Bloque'], ['long_afloramiento_m', 'Aflora. (m)', 'n'], ['en_restriccion', 'Restr.'], ['en_bosque_despejado', 'Bosque desp.']],
+      nota: 'Aflora.: longitud del afloramiento del manto. Restr.: dentro de zona de restricción. Bosque desp.: en bosque despejado.' }
   ],
   ficha: [
     ['Escala', '1:2 000, sin exageración vertical'],
@@ -22,6 +34,8 @@ self.PLANO = {
     ['Mitad NE', 'Terreno transparente: se ven M120, M100, M90 y M80 como planos'],
     ['Mantos', 'Rumbo N33–43E, buzamiento 45–46° al SE (trazas GDB y sección L-0)'],
     ['Límites', 'Predio Vidal en amarillo y licencia ambiental en fucsia'],
+    ['Pozos propuestos', '8 de 100 m (VF-01 a VF-08), en azul; VF-05 queda fuera del bloque 3D y se ve en el plano 2D'],
+    ['Trincheras propuestas', '12, en naranja; la de M240 queda fuera del bloque 3D y se ve en el plano 2D'],
     ['Terreno', 'Curvas c/2 m (GDB FHD-161) y DSM del vuelo donde no hay curvas'],
     ['Curvas en el plano 2D', 'Cada 2 m, índice cada 10 m, del vuelo del 24 nov. 2026'],
     ['Ortomosaico', 'DJI Terra, 24 nov. 2026, 1 321 fotos con RTK FIX'],

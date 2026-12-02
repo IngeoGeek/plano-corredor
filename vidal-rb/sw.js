@@ -6,7 +6,8 @@ const A = C.archivos;
 const BASE = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png',
   'lib/model-viewer.min.js', 'lib/openseadragon.min.js', A.modelo, C.relieve.imagen, A.plano2d]
   .concat([A.modelo_iphone, A.poster, C.pie && C.pie.logo].filter(Boolean))
-  .concat((C.etiquetas || []).map((e) => e.archivo));
+  .concat((C.etiquetas || []).map((e) => e.archivo))
+  .concat((C.tablas || []).map((t) => t.archivo));
 const MOTOR = ['lib/three/three.min.js', 'lib/three/GLTFLoader.js', 'lib/8thwall/xr.js', 'lib/8thwall/xr-slam.js', 'lib/8thwall/resources/media-worker.js'];
 
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.add('./').catch(() => {})).then(() => self.skipWaiting())); });

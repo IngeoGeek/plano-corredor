@@ -82,6 +82,17 @@ h2{font:600 .8rem/1.2 var(--texto);margin:0 0 10px;color:var(--tinta);text-trans
 .ficha dt,.ficha dd{padding:6px 0;border-top:1px solid var(--linea-suave);margin:0;font-size:.88rem}
 .ficha dt{color:var(--gris)} .ficha dd{text-align:left}
 .ficha dt:first-of-type,.ficha dd:first-of-type{border-top:0}
+.tabla-p{width:100%;border-collapse:collapse;font-size:.8rem;font-variant-numeric:tabular-nums}
+.tabla-p th{font-weight:500;color:var(--gris);text-align:left;padding:0 6px 5px 0;border-bottom:1px solid var(--linea);white-space:nowrap}
+.tabla-p td{padding:6px 6px 0 0;vertical-align:top}
+.tabla-p td.n,.tabla-p th.n{text-align:right;padding-right:12px}
+.tabla-p td:last-child,.tabla-p th:last-child{padding-right:0}
+.tabla-p td{white-space:nowrap} .tabla-p tr.det td{white-space:normal}
+.tabla-p tr.det td{padding:1px 0 6px;color:var(--gris);font-size:.74rem;border-bottom:1px solid var(--linea-suave)}
+.tabla-p tbody tr:last-child td{border-bottom:0}
+.tabla-p .id{font-weight:600;white-space:nowrap}
+.tabla-p .id i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:1px}
+.tabla-nota{margin:8px 0 0;font-size:.76rem;color:var(--gris)}
 .capas{display:flex;flex-wrap:wrap;gap:6px}
 .capa{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--linea);background:var(--hoja);border-radius:3px;padding:6px 10px;font-size:.88rem;cursor:pointer}
 .capa i{width:10px;height:10px;border-radius:50%;background:var(--c)}
@@ -217,6 +228,7 @@ a{color:var(--azul)}
     <div class="bloque" id="bloque-revisor" hidden><h2>Revisión</h2><div class="revisor"><span>Revisa: <b id="revisor-nombre"></b></span><button class="lnk" id="btn-revisor" type="button">Cambiar</button></div></div>
     <div class="bloque" id="bloque-capas" hidden><h2>Etiquetas</h2><div class="capas" id="capas" role="group" aria-label="Etiquetas de la maqueta 3D"></div></div>
     <div class="bloque"><h2>Ficha técnica</h2><dl class="ficha" id="ficha"></dl></div>
+    <div id="tablas"></div>
     <div class="bloque acciones">
       <button class="lnk" id="btn-offline" type="button">Guardar para usar sin internet</button>
       <button class="lnk" id="btn-instalar" type="button" hidden>Instalar como aplicación</button>
@@ -444,7 +456,7 @@ async function cargarEtiquetas(){
       if (iX < 0 || iY < 0 || iN < 0) throw 0;
       const porNombre = new Map();
       filas.forEach((f) => { const n = (f[iN] || '').trim(), E = parseFloat(f[iX]), N = parseFloat(f[iY]);
-        if (!n || !isFinite(E) || !isFinite(N) || !dentro(E, N)) return; (porNombre.get(n) || porNombre.set(n, []).get(n)).push([E, N]); });
+        if (!n || !isFinite(E) || !isFinite(N) || !dentro(E, N) || (ALT && nivel(E, N) < 0.3)) return; (porNombre.get(n) || porNombre.set(n, []).get(n)).push([E, N]); });
       if (!porNombre.size) throw 0;
       const color = g.color || '#c62828'; crearCapa(g, color);
       porNombre.forEach((pts, n) => {
@@ -462,6 +474,41 @@ async function cargarEtiquetas(){
   setTimeout(pedirDespeje, 500);
 }
 cargarEtiquetas();
+
+/* ---------- Tablas de la propuesta desde CSV (config.js → tablas) ---------- */
+async function cargarTablas(){
+  const fmt = (v, tipo) => { v = (v || '').trim();
+    if (/^(true|false)$/i.test(v)) return /^true$/i.test(v) ? 'Sí' : 'No';
+    if (tipo === 'n' && isFinite(parseFloat(v))) return Number(v).toLocaleString('es-CO', {maximumFractionDigits: 1});
+    return v.replace(/\s*→\s*/g, '→'); };
+  for (const t of (C.tablas || [])){
+    try {
+      const r = await fetch(t.archivo); if (!r.ok) throw 0; const filas = leerCSV(await r.text()); const cab = filas.shift().map((c) => c.trim());
+      const ix = (c) => cab.indexOf(c), iK = ix(t.clave), iD = t.detalle ? ix(t.detalle) : -1;
+      if (iK < 0) throw 0;
+      const div = document.createElement('div'); div.className = 'bloque';
+      const h = document.createElement('h2'); h.textContent = t.titulo; div.appendChild(h);
+      const tb = document.createElement('table'); tb.className = 'tabla-p'; tb.style.setProperty('--c', t.color || 'var(--tinta)');
+      const th = document.createElement('tr'); [[t.clave, t.encabezado || ''], ...t.columnas].forEach(([c, e, tipo]) => {
+        const x = document.createElement('th'); x.textContent = e; if (tipo === 'n') x.className = 'n'; th.appendChild(x); });
+      const thead = document.createElement('thead'); thead.appendChild(th); tb.appendChild(thead);
+      const body = document.createElement('tbody');
+      filas.forEach((f) => { if (!(f[iK] || '').trim()) return;
+        const tr = document.createElement('tr'); const td0 = document.createElement('td'); td0.className = 'id';
+        td0.innerHTML = '<i></i>'; td0.append((t.prefijo || '') + f[iK].trim()); tr.appendChild(td0);
+        t.columnas.forEach(([c, e, tipo]) => { const td = document.createElement('td'); td.textContent = fmt(f[ix(c)], tipo); if (tipo === 'n') td.className = 'n'; tr.appendChild(td); });
+        body.appendChild(tr);
+        if (iD >= 0 && (f[iD] || '').trim()){ const d = document.createElement('tr'); d.className = 'det'; const td = document.createElement('td');
+          td.colSpan = t.columnas.length + 1; td.textContent = (t.detalle_prefijo || '') + f[iD].trim().split(/\s+/).join(' · '); d.appendChild(td); body.appendChild(d); }
+        else tr.querySelectorAll('td').forEach((td) => td.style.borderBottom = '1px solid var(--linea-suave)');
+      });
+      tb.appendChild(body); div.appendChild(tb);
+      if (t.nota){ const p = document.createElement('p'); p.className = 'tabla-nota'; p.textContent = t.nota; div.appendChild(p); }
+      $('#tablas').appendChild(div);
+    } catch (e) { avisar(`No se pudo leer la tabla «${t.archivo}». Revisa el nombre del archivo y la columna «${t.clave}».`, 'mal'); }
+  }
+}
+cargarTablas();
 let despejePendiente = false;
 function despejar(){
   despejePendiente = false; const cajas = [];
