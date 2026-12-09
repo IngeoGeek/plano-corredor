@@ -1,6 +1,6 @@
 /* Vidal RB · maqueta 3D del pozo PAD1 y los mantos de más de 1 m. Único archivo que se edita a mano. */
 self.PLANO = {
-  version: 7,
+  version: 8,
   titulo: 'Vidal RB · Pozo PAD1',
   subtitulo: 'Mantos de carbón de más de 1 m · línea de sección L-0 · predio Vidal (Río Blanco), contrato FHD-161',
   color: '#014f7d',
