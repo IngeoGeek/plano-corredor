@@ -7,7 +7,8 @@ const BASE = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icono-19
   'lib/model-viewer.min.js', 'lib/openseadragon.min.js', A.modelo, C.relieve.imagen, A.plano2d]
   .concat([A.modelo_iphone, A.poster, C.pie && C.pie.logo].filter(Boolean))
   .concat((C.etiquetas || []).map((e) => e.archivo))
-  .concat((C.tablas || []).map((t) => t.archivo));
+  .concat((C.tablas || []).map((t) => t.archivo))
+  .concat((C.capas_editables || []).map((t) => t.archivo), ['lib/xlsx.full.min.js']);
 const MOTOR = ['lib/three/three.min.js', 'lib/three/GLTFLoader.js', 'lib/8thwall/xr.js', 'lib/8thwall/xr-slam.js', 'lib/8thwall/resources/media-worker.js'];
 
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.add('./').catch(() => {})).then(() => self.skipWaiting())); });
@@ -27,7 +28,7 @@ self.addEventListener('message', (e) => {
   if (e.data !== 'guardarTodo') return;
   e.waitUntil(guardarTodo().then(() => e.source.postMessage('guardado')).catch((err) => e.source.postMessage('error:' + err.message)));
 });
-// Primero la red (siempre lo más nuevo); sin conexión, la copia guardada
+// Primero la red (siempre lo más nuevo); sin conexión, la copia guardada. La hoja compartida (otro dominio) no pasa por aquí.
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin || req.headers.has('range')) return;

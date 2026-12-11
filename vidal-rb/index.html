@@ -111,6 +111,62 @@ a{color:var(--azul)}
 .credito{font-size:.75rem;color:var(--gris);margin:0;padding:12px 20px 16px}
 
 
+/* Puntos editables (hoja compartida) */
+.et.cuadro::before{border-radius:1px}
+.et.cuadro-hueco::before{border-radius:1px;background:#fff;box-shadow:inset 0 0 0 2.5px var(--c),0 0 0 2px #fff}
+.et.solo-punto span{display:none}
+.et-din.pf{width:0;height:0;padding:0;border:0;pointer-events:none;opacity:0}
+#pozos3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.pt2d{position:relative;width:0;height:0;pointer-events:none}
+.pt2d i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;background:var(--c);border:2px solid #fff;box-shadow:0 0 0 1px rgb(0 0 0 / .3);border-radius:1px}
+.pt2d.circulo i{border-radius:50%}
+.pt2d.cuadro-hueco i{background:#fff;border:3px solid var(--c);box-shadow:0 0 0 1.5px #fff}
+.pt2d span{position:absolute;left:11px;top:-7px;white-space:nowrap;font:600 12px/1 var(--texto);color:var(--c);text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff}
+.visor.eligiendo #osd,.visor.eligiendo model-viewer{cursor:crosshair}
+.elegir{position:absolute;left:50%;top:76px;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:12px;background:var(--tinta);color:#fff;padding:10px 12px 10px 16px;border-radius:4px;font-size:.9rem;box-shadow:0 4px 14px rgb(0 0 0 / .25);max-width:calc(100% - 32px)}
+.elegir button{border:1px solid #fff;background:transparent;color:#fff;border-radius:3px;height:34px;padding:0 12px;font-weight:600;cursor:pointer;flex:none}
+.pt-origen{margin:0 0 10px;font-size:.84rem;color:var(--gris);line-height:1.4}
+.pt-origen.alerta{color:#8a4b00}
+.pt-quien{margin:10px 0 0;font-size:.8rem;color:var(--gris)}
+.pt-acc{display:flex;flex-wrap:wrap;gap:8px}
+.pt-b{border:1px solid var(--linea);background:var(--hoja);border-radius:3px;height:36px;padding:0 12px;font:500 .86rem var(--texto);cursor:pointer;color:var(--tinta)}
+.pt-b[aria-pressed="true"]{background:var(--azul);border-color:var(--azul);color:#fff}
+.pt-b.agregar{margin-top:10px;color:var(--azul);border-style:dashed}
+.tabla-p h2 .cuenta,.bloque h2 .cuenta{color:var(--gris);font-weight:400}
+.tabla-p tr.pt-fila,.tabla-p tr.det{cursor:pointer}
+#pt-tablas .bloque{overflow-x:auto}
+.tabla-p tr.pt-fila.editable td.id{color:var(--azul);text-decoration:underline;text-underline-offset:3px}
+.tabla-p tr.pt-fila:hover td{background:var(--azul-suave)}
+.tabla-p tr.sin-det td{border-bottom:1px solid var(--linea-suave)}
+.tabla-p.cuadro .id i{border-radius:1px}
+.tabla-p.cuadro-hueco .id i{background:#fff;box-shadow:inset 0 0 0 2px var(--c);border-radius:1px}
+.tabla-p td.vacio{color:var(--gris);padding:8px 0}
+#ed{position:fixed;inset:0;z-index:140;background:rgb(28 37 43 / .55);display:grid;place-items:center;padding:16px}
+.ed-caja{background:var(--hoja);border:1px solid var(--tinta);width:min(520px,100%);max-height:calc(100dvh - 32px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;box-shadow:0 10px 30px rgb(0 0 0 / .25)}
+.ed-caja h2{margin:0;padding:14px 18px;border-bottom:2px solid var(--azul);font:600 1.05rem/1.2 var(--cond)}
+#ed-cuerpo{padding:14px 18px;overflow:auto;display:grid;gap:12px;align-content:start}
+.ed-txt{margin:0;font-size:.9rem;color:var(--gris)}
+.ed-form{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.ed-campo{display:grid;gap:4px;font-size:.82rem;font-weight:500;grid-column:1 / -1}
+.ed-campo.media{grid-column:auto}
+.ed-campo input,.ed-campo select{height:40px;border:1px solid var(--linea);border-radius:3px;padding:0 10px;font:15px var(--texto);color:var(--tinta);background:#fff;min-width:0}
+.ed-campo input:focus,.ed-campo select:focus{outline:2px solid var(--azul);outline-offset:0;border-color:var(--azul)}
+.ed-coord{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ed-nota{flex-basis:100%;margin:0;font-size:.8rem;color:#8a4b00}
+.ed-error{grid-column:1 / -1;margin:0;color:#b3261e;font-size:.86rem;font-weight:500}
+#ed-botones{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--linea)}
+.ed-btn{height:40px;border-radius:3px;border:1px solid var(--linea);background:var(--hoja);padding:0 14px;font:600 .9rem var(--texto);cursor:pointer}
+.ed-btn.prim{background:var(--azul);border-color:var(--azul);color:#fff}
+.ed-btn.peligro{color:#b3261e;margin-right:auto}
+.ed-btn:disabled{opacity:.55;cursor:default}
+.imp{border:1px solid var(--linea-suave);border-radius:3px;padding:10px 12px;font-size:.86rem;display:grid;gap:6px}
+.imp p{margin:0}
+.imp-tit{font-weight:600}
+.imp-lista{margin:0;padding-left:18px;color:var(--gris);font-size:.8rem;display:grid;gap:2px}
+.imp-alerta{color:#8a4b00}
+.imp-nota{color:var(--gris);font-size:.8rem}
+.imp-check{display:flex;gap:8px;align-items:flex-start;font-size:.84rem}
+
 /* Registro de quién revisa */
 #quien{position:fixed;inset:0;z-index:130;background:rgb(28 37 43 / .55);display:grid;place-items:center;padding:16px}
 .q-caja{background:var(--hoja);border:1px solid var(--tinta);width:min(440px,100%);box-shadow:0 10px 30px rgb(0 0 0 / .25)}
@@ -193,6 +249,7 @@ a{color:var(--azul)}
       <span slot="ar-button" hidden></span>
       <button class="yo" slot="hotspot-yo" id="yo" data-position="0m 0m 0m" data-normal="0m 1m 0m" hidden><span>Usted está aquí</span></button>
     </model-viewer>
+    <svg id="pozos3d" aria-hidden="true"></svg>
     <div id="osd" class="vista" hidden></div>
     <div class="modos" role="group" aria-label="Tipo de vista">
       <button id="m-2d" type="button" aria-pressed="false">Plano 2D</button>
@@ -222,6 +279,7 @@ a{color:var(--azul)}
       <div class="escala" id="escala" hidden><div class="barra-esc" id="barra-esc"></div><span id="txt-esc"></span></div>
     </div>
     <button class="ra-btn" id="btn-ra" type="button" hidden>Ver en realidad aumentada</button>
+    <div class="elegir" id="elegir" hidden role="status"><span>Toca el lugar del punto</span><button id="elegir-no" type="button">Cancelar</button></div>
   </section>
 
   <aside class="rotulo" aria-label="Rótulo del plano">
@@ -229,6 +287,21 @@ a{color:var(--azul)}
     <div class="bloque" id="bloque-revisor" hidden><h2>Revisión</h2><div class="revisor"><span>Revisa: <b id="revisor-nombre"></b></span><button class="lnk" id="btn-revisor" type="button">Cambiar</button></div></div>
     <div class="bloque" id="bloque-capas" hidden><h2>Etiquetas</h2><div class="capas" id="capas" role="group" aria-label="Etiquetas de la maqueta 3D"></div></div>
     <div class="bloque"><h2>Ficha técnica</h2><dl class="ficha" id="ficha"></dl></div>
+    <div id="puntos">
+      <div class="bloque">
+        <h2>Propuesta de exploración</h2>
+        <p class="pt-origen" id="pt-origen">Cargando los puntos…</p>
+        <div class="pt-acc">
+          <button class="pt-b" id="pt-editar" type="button" aria-pressed="false">Editar puntos</button>
+          <button class="pt-b" id="pt-cargar" type="button">Cargar Excel</button>
+          <button class="pt-b" id="pt-bajar" type="button">Descargar Excel</button>
+          <button class="lnk" id="pt-recargar" type="button">Actualizar</button>
+        </div>
+        <p class="pt-quien" id="pt-quien" hidden></p>
+        <input type="file" id="pt-archivo" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" hidden>
+      </div>
+      <div id="pt-tablas"></div>
+    </div>
     <div id="tablas"></div>
     <div class="bloque acciones">
       <button class="lnk" id="btn-offline" type="button">Guardar para usar sin internet</button>
@@ -236,7 +309,7 @@ a{color:var(--azul)}
       <a id="dl-usdz" download hidden>Descargar maqueta para iPhone (.usdz)</a>
     </div>
     <div class="bloque elaboro" id="elaboro" hidden><h2>Elaboró</h2><p class="nombre" id="elaboro-nombre"></p><ul id="elaboro-titulos"></ul></div>
-    <p class="credito">Visor 3D: model-viewer (Google). Plano 2D: OpenSeadragon. En celulares sin el visor de realidad aumentada de Google se usa el motor 8th Wall de Niantic Spatial, Inc., bajo el <a href="lib/8thwall/LICENSE">XR Engine License Agreement</a>, sin garantías de ningún tipo.</p>
+    <p class="credito">Visor 3D: model-viewer (Google). Plano 2D: OpenSeadragon. Lectura de Excel: SheetJS (<a href="lib/xlsx.LICENSE.txt">Apache 2.0</a>). En celulares sin el visor de realidad aumentada de Google se usa el motor 8th Wall de Niantic Spatial, Inc., bajo el <a href="lib/8thwall/LICENSE">XR Engine License Agreement</a>, sin garantías de ningún tipo.</p>
     <div class="firma" id="pie" hidden><img id="pie-img" alt=""><span id="pie-texto"></span></div>
   </aside>
 </main>
@@ -255,6 +328,9 @@ a{color:var(--azul)}
     </div>
   </form>
 </div>
+
+<!-- Edición de puntos -->
+<div id="ed" hidden><div class="ed-caja" role="dialog" aria-modal="true" aria-labelledby="ed-tit"><h2 id="ed-tit"></h2><div id="ed-cuerpo"></div><div id="ed-botones"></div></div></div>
 
 <!-- Modo anotación -->
 <div id="anota" hidden role="dialog" aria-modal="true" aria-labelledby="an-titulo">
@@ -360,7 +436,8 @@ function iniciar2d(){
     showNavigationControl: false, maxZoomPixelRatio: 2.5, minZoomImageRatio: 0.9, visibilityRatio: 0.9,
     constrainDuringPan: true, immediateRender: false, gestureSettingsTouch: {pinchRotate: false, flickEnabled: true},
     gestureSettingsMouse: {clickToZoom: false, dblClickToZoom: true} });
-  visor2d.addHandler('open', () => { PXMM = visor2d.world.getItemAt(0).getContentSize().x / H.ancho_mm; if (ultimoEN) ponerPin2d(); actualizarEscala(); });
+  visor2d.addHandler('open', () => { PXMM = visor2d.world.getItemAt(0).getContentSize().x / H.ancho_mm; if (ultimoEN) ponerPin2d(); actualizarEscala(); pintar2d(); });
+  visor2d.addHandler('canvas-click', alClic2d);
   visor2d.addHandler('animation', actualizarEscala); visor2d.addHandler('resize', actualizarEscala);
   visor2d.addHandler('open-failed', () => avisar(`No se pudo abrir el plano 2D «${A.plano2d}». Revisa el nombre en config.js.`, 'mal'));
 }
@@ -444,7 +521,7 @@ function crearCapa(g, color){
   const b = document.createElement('button'); b.className = 'capa'; b.type = 'button'; b.setAttribute('aria-pressed', 'true');
   b.style.setProperty('--c', color); b.innerHTML = '<i></i>'; b.append(g.grupo);
   b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on));
-    mv.querySelectorAll(`.et[data-grupo="${CSS.escape(g.grupo)}"]`).forEach((e) => { e.hidden = !on; }); pedirDespeje(); });
+    mv.querySelectorAll(`.et[data-grupo="${CSS.escape(g.grupo)}"]`).forEach((e) => { e.hidden = !on; }); pedirDespeje(); dibujarPozos3d(); });
   $('#capas').appendChild(b); $('#bloque-capas').hidden = vistaActual !== '3d';
 }
 let nEt = 0;
@@ -474,7 +551,7 @@ async function cargarEtiquetas(){
   if (malos.length) avisar(`No se pudieron leer estas etiquetas: ${malos.join(', ')}. Revisa el nombre del archivo, la columna del nombre y que el CSV tenga columnas X e Y.`, 'mal');
   setTimeout(pedirDespeje, 500);
 }
-cargarEtiquetas();
+const ETIQUETAS_LISTAS = cargarEtiquetas();
 
 /* ---------- Tablas de la propuesta desde CSV (config.js → tablas) ---------- */
 async function cargarTablas(){
@@ -720,13 +797,13 @@ $('#an-limpiar').addEventListener('click', () => { trazos = []; redibujar(); });
 async function capturar(){
   if (vistaActual === '2d' && visor2d && visor2d.drawer && visor2d.drawer.canvas) {
     const src = visor2d.drawer.canvas, c = document.createElement('canvas'); c.width = src.width; c.height = src.height;
-    const x = c.getContext('2d'); x.fillStyle = '#f4f6f7'; x.fillRect(0, 0, c.width, c.height); x.drawImage(src, 0, 0);
+    const x = c.getContext('2d'); x.fillStyle = '#f4f6f7'; x.fillRect(0, 0, c.width, c.height); x.drawImage(src, 0, 0); dibujarMarcas(x, src.width / $('#osd').clientWidth);
     metrosPorPx = pxPorMetro ? 1 / (pxPorMetro * (src.width / $('#osd').clientWidth)) : null; return c;
   }
   metrosPorPx = null;
   const blob = await mv.toBlob({mimeType: 'image/png', idealAspect: false});
   const bmp = await createImageBitmap(blob), c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height;
-  const x = c.getContext('2d'); x.fillStyle = getComputedStyle(stage).backgroundColor; x.fillRect(0, 0, c.width, c.height); x.drawImage(bmp, 0, 0); return c;
+  const x = c.getContext('2d'); x.fillStyle = getComputedStyle(stage).backgroundColor; x.fillRect(0, 0, c.width, c.height); x.drawImage(bmp, 0, 0); dibujarMarcas(x, bmp.width / mv.clientWidth); return c;
 }
 async function abrirAnotacion(){
   try {
@@ -802,7 +879,8 @@ $('#an-imprimir').addEventListener('click', async () => { fijarTexto(); registra
 
 
 /* ---------- Registro de quién revisa (opcional: config.js → registro.url) ---------- */
-const REG = C.registro || {}, CLAVE = 'vidalrb-revisor', COLA = 'vidalrb-registro-pendiente';
+const REG = Object.assign({}, C.registro || {}), CLAVE = 'vidalrb-revisor', COLA = 'vidalrb-registro-pendiente';
+if (!REG.url && C.servicio && C.servicio.url) REG.url = C.servicio.url;
 const leer = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
 const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 let REVISOR = leer(CLAVE, null);
@@ -891,6 +969,435 @@ addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); pedidoInsta
 $('#btn-instalar').addEventListener('click', async () => { if (!pedidoInstalar) return; pedidoInstalar.prompt();
   const r = await pedidoInstalar.userChoice; pedidoInstalar = null; $('#btn-instalar').hidden = true;
   if (r.outcome === 'accepted') avisar('Listo: abre el visor desde el ícono de tu pantalla principal, también sin internet.', 'ok'); });
+
+/* ---------- Puntos editables: hoja de Google compartida (config.js → servicio, capas_editables) ---------- */
+const SRV = (C.servicio && C.servicio.url) || '';
+const CAPAS_ED = C.capas_editables || [];
+const LS_PUNTOS = 'vidalrb-puntos', SS_CLAVE = 'vidalrb-clave-edicion';
+let DATOS = {}, ORIGEN = {tipo: '', fecha: ''}, EDITANDO = false, eligiendo = null;
+let CLAVE_ED = (() => { try { return sessionStorage.getItem(SS_CLAVE) || ''; } catch (e) { return ''; } })();
+const num = (v) => { const t = String(v === undefined || v === null ? '' : v).trim().replace(/\s/g, '');
+  if (t === '') return NaN; return /^-?\d+,\d+$/.test(t) ? parseFloat(t.replace(',', '.')) : Number(t); };
+const plantilla = (t, f) => t.replace(/\{(\w+)\}/g, (_, k) => String(f[k] === undefined ? '' : f[k]).trim());
+const crear = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+const sino = (v) => /^(true|s[ií]|si|yes|1|verdadero)$/i.test(String(v).trim()) ? 'True' : /^(false|no|0|falso)$/i.test(String(v).trim()) ? 'False' : String(v || '').trim();
+const fechaCorta = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('es-CO', {day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'}); };
+const r1 = (v) => Math.round(v * 100) / 100;
+function normalizarFila(k, f){ const o = {}; k.campos.forEach(([c, , tipo]) => { let v = f[c] === undefined || f[c] === null ? '' : String(f[c]).trim();
+  if (tipo === 'sino' && v) v = sino(v); if (tipo === 'n' && v && isFinite(num(v))) v = String(num(v)); o[c] = v; }); return o; }
+function ponerDatos(d){ DATOS = {}; CAPAS_ED.forEach((k) => { DATOS[k.id] = (d[k.id] || []).map((f) => normalizarFila(k, f)).filter((f) => f[k.clave]); }); }
+
+async function cargarPuntos(){
+  await altPromesa; try { await ETIQUETAS_LISTAS; } catch (e) {} let d = null;
+  if (SRV){
+    try { const r = await fetch(`${SRV}${SRV.includes('?') ? '&' : '?'}accion=leer&t=${Date.now()}`, {cache: 'no-store'}); const j = await r.json();
+      if (j && j.ok && j.datos){ d = j.datos; ORIGEN = {tipo: 'hoja', fecha: j.actualizado || ''}; guardar(LS_PUNTOS, {datos: d, fecha: j.actualizado || '', leido: new Date().toISOString()}); } } catch (e) {}
+    if (!d){ const c = leer(LS_PUNTOS, null); if (c && c.datos){ d = c.datos; ORIGEN = {tipo: 'copia', fecha: c.leido}; } }
+  }
+  if (!d){ d = {};
+    for (const k of CAPAS_ED){ try { const r = await fetch(k.archivo); if (!r.ok) throw 0; const filas = leerCSV(await r.text()); const cab = filas.shift().map((c) => c.trim());
+        d[k.id] = filas.map((f) => Object.fromEntries(cab.map((c, i) => [c, (f[i] || '').trim()]))); } catch (e) { d[k.id] = []; } }
+    ORIGEN = {tipo: SRV ? 'archivo-sin-hoja' : 'archivo', fecha: ''}; }
+  ponerDatos(d); pintarPuntos();
+}
+
+/* Etiquetas: una por punto, o una por grupo de puntos vecinos (config → agrupar) */
+function etiquetasDe(k){
+  const pts = (DATOS[k.id] || []).map((f) => ({f, E: num(f.x), N: num(f.y)})).filter((p) => isFinite(p.E) && isFinite(p.N));
+  pts.forEach((p) => { p.txt = plantilla(k.etiqueta || `{${k.clave}}`, p.f).replace(/\s*·\s*$/, ''); });
+  const g = k.agrupar; if (!g) return pts;
+  const usado = new Set();
+  pts.forEach((p, i) => { if (usado.has(i)) return; const grupo = [i]; usado.add(i);
+    for (let a = 0; a < grupo.length; a++) pts.forEach((q, j) => { if (usado.has(j)) return; const r = pts[grupo[a]];
+      if ((!g.mismo || q.f[g.mismo] === r.f[g.mismo]) && Math.hypot(q.E - r.E, q.N - r.N) <= g.distancia){ grupo.push(j); usado.add(j); } });
+    if (grupo.length < 2) return;
+    const nro = (s) => parseFloat(String(s).replace(/[^\d.]+/g, '')) || 0;
+    const vals = grupo.map((j) => pts[j].f[g.campo]).filter(Boolean).sort((a, b) => nro(a) - nro(b));
+    const mE = grupo.reduce((s, j) => s + pts[j].E, 0) / grupo.length, mN = grupo.reduce((s, j) => s + pts[j].N, 0) / grupo.length;
+    const rep = grupo.reduce((m, j) => Math.hypot(pts[j].E - mE, pts[j].N - mN) < Math.hypot(pts[m].E - mE, pts[m].N - mN) ? j : m);
+    grupo.forEach((j) => { pts[j].txt = j === rep ? plantilla(g.texto, {min: vals[0] || '', max: vals[vals.length - 1] || ''}) : ''; });
+  });
+  return pts;
+}
+const enBloque = (E, N) => dentro(E, N) && (!ALT || nivel(E, N) >= 0.3);
+
+/* Maqueta 3D: hotspots y profundidad de los pozos */
+const capasCreadas = new Set(), svg3 = $('#pozos3d'); let nPt = 0, pozos3d = [];
+const botonCapa = (titulo) => [...$('#capas').querySelectorAll('.capa')].find((b) => b.textContent === titulo);
+function pintar3d(){
+  mv.querySelectorAll('.et-din').forEach((e) => e.remove()); pozos3d = [];
+  for (const k of CAPAS_ED){
+    if (!capasCreadas.has(k.id)){ crearCapa({grupo: k.titulo}, k.color); capasCreadas.add(k.id); }
+    const bc = botonCapa(k.titulo), visible = !bc || bc.getAttribute('aria-pressed') !== 'false';
+    etiquetasDe(k).forEach((p) => {
+      if (!enBloque(p.E, p.N)) return;
+      const q = enMaqueta(p.E, p.N), b = crear('button', `et et-din ${k.simbolo || ''}${p.txt ? '' : ' solo-punto'}`), slot = `hotspot-pt-${nPt++}`;
+      b.slot = slot; b.type = 'button'; b.dataset.grupo = k.titulo; b.tabIndex = -1; b.style.setProperty('--c', k.color); b.hidden = !visible;
+      b.dataset.position = `${q.x}m ${q.y + 0.003}m ${q.z}m`; b.dataset.normal = '0m 1m 0m'; b.dataset.visibilityAttribute = 'visible';
+      b.appendChild(crear('span', '', p.txt || p.f[k.clave])); mv.appendChild(b);
+      const prof = k.profundidad ? num(p.f[k.profundidad]) : NaN;
+      if (isFinite(prof) && prof > 0){
+        const fondo = crear('span', 'et-din pf'); fondo.slot = `hotspot-pt-${nPt++}`;
+        fondo.dataset.position = `${q.x}m ${Math.max(BASE_REL, q.y - prof * R.exageracion / ESC)}m ${q.z}m`; fondo.dataset.normal = '0m 1m 0m';
+        mv.appendChild(fondo); pozos3d.push({arriba: slot, abajo: fondo.slot, el: b, color: k.color});
+      }
+    });
+  }
+  setTimeout(() => { pedirDespeje(); dibujarPozos3d(); }, 350);
+}
+function lineasPozos(k){
+  if (!mv.queryHotspot) return [];
+  return pozos3d.filter((p) => !p.el.hidden).map((p) => { const a = mv.queryHotspot(p.arriba), b = mv.queryHotspot(p.abajo);
+    return a && b ? {x1: a.canvasPosition.x * k, y1: a.canvasPosition.y * k, x2: b.canvasPosition.x * k, y2: b.canvasPosition.y * k, color: p.color} : null; }).filter(Boolean);
+}
+function dibujarPozos3d(){
+  if (!svg3) return;
+  if (vistaActual !== '3d'){ svg3.innerHTML = ''; return; }
+  svg3.innerHTML = lineasPozos(1).map((l) => `<line x1="${l.x1}" y1="${l.y1}" x2="${l.x2}" y2="${l.y2}" stroke="#fff" stroke-opacity=".75" stroke-width="5" stroke-linecap="round"/>`
+    + `<line x1="${l.x1}" y1="${l.y1}" x2="${l.x2}" y2="${l.y2}" stroke="${l.color}" stroke-width="2.4" stroke-linecap="round"/>`
+    + `<circle cx="${l.x2}" cy="${l.y2}" r="3.2" fill="${l.color}" stroke="#fff" stroke-width="1.5"/>`).join('');
+}
+mv.addEventListener('camera-change', () => requestAnimationFrame(dibujarPozos3d));
+mv.addEventListener('load', () => setTimeout(dibujarPozos3d, 400));
+addEventListener('resize', () => requestAnimationFrame(dibujarPozos3d));
+$('#m-2d').addEventListener('click', dibujarPozos3d); $('#m-3d').addEventListener('click', () => setTimeout(dibujarPozos3d, 50));
+
+/* Plano 2D: marcas sobre la imagen */
+let overlays2d = [];
+function pintar2d(){
+  if (!visor2d || !PXMM) return;
+  overlays2d.forEach((el) => { try { visor2d.removeOverlay(el); } catch (e) {} }); overlays2d = [];
+  for (const k of CAPAS_ED) etiquetasDe(k).forEach((p) => {
+    const q = enPlano(p.E, p.N); if (!q) return;
+    const el = crear('div', `pt2d ${k.simbolo || ''}`); el.style.setProperty('--c', k.color); el.dataset.grupo = k.titulo;
+    el.appendChild(crear('i')); if (p.txt) el.appendChild(crear('span', '', p.txt));
+    visor2d.addOverlay({element: el, location: visor2d.viewport.imageToViewportCoordinates(q.x, q.y), placement: OpenSeadragon.Placement.TOP_LEFT});
+    overlays2d.push(el);
+  });
+}
+
+/* Panel: estado, acciones y tablas */
+function fmtCelda(v, tipo){ v = String(v === undefined || v === null ? '' : v).trim(); if (!v) return '—';
+  if (tipo === 'sino' || /^(true|false)$/i.test(v)) return sino(v) === 'True' ? 'Sí' : sino(v) === 'False' ? 'No' : v;
+  if (tipo === 'n' && isFinite(num(v))) return num(v).toLocaleString('fr-FR', {maximumFractionDigits: 1});
+  return v.replace(/\s*→\s*/g, '→'); }
+function textoOrigen(){
+  const f = fechaCorta(ORIGEN.fecha);
+  return {hoja: `Datos de la hoja compartida${f ? ' (último cambio: ' + f + ')' : ''}.`,
+    copia: `Sin conexión con la hoja compartida: se muestra la última copia${f ? ' (leída el ' + f + ')' : ''}.`,
+    archivo: 'Datos publicados con el visor. Para editarlos desde aquí falta conectar la hoja de Google compartida.',
+    'archivo-sin-hoja': 'No se pudo leer la hoja compartida; se muestran los datos publicados con el visor.',
+    local: 'Vista previa sin guardar: los cambios solo se ven en este equipo hasta que se guarden en la hoja compartida.'}[ORIGEN.tipo] || '';
+}
+function pintarPanel(){
+  $('#pt-origen').textContent = textoOrigen();
+  $('#pt-origen').className = 'pt-origen' + (ORIGEN.tipo === 'local' || ORIGEN.tipo === 'copia' || ORIGEN.tipo === 'archivo-sin-hoja' ? ' alerta' : '');
+  $('#pt-editar').textContent = EDITANDO ? 'Terminar edición' : 'Editar puntos';
+  $('#pt-editar').setAttribute('aria-pressed', String(EDITANDO));
+  $('#pt-quien').hidden = !EDITANDO; if (EDITANDO) $('#pt-quien').textContent = `Editando como ${REVISOR && REVISOR.nombre ? REVISOR.nombre : 'revisor sin nombre'}. Toca una fila para modificarla o borrarla; cada cambio queda en el historial de la hoja.`;
+  const cont = $('#pt-tablas'); cont.innerHTML = '';
+  for (const k of CAPAS_ED){
+    const filas = DATOS[k.id] || [], div = crear('div', 'bloque');
+    const h = crear('h2', '', k.titulo); h.appendChild(crear('span', 'cuenta', ` · ${filas.length}`)); div.appendChild(h);
+    const tb = crear('table', `tabla-p ${k.simbolo || ''}`); tb.style.setProperty('--c', k.color);
+    const trh = crear('tr'); [[k.clave, k.campos.find((c) => c[0] === k.clave)[1].replace(/\s*\(.*\)/, '')], ...k.columnas].forEach(([c, e, tipo]) => { const x = crear('th', tipo === 'n' ? 'n' : '', e); trh.appendChild(x); });
+    const thead = crear('thead'); thead.appendChild(trh); tb.appendChild(thead);
+    const body = crear('tbody');
+    if (!filas.length){ const tr = crear('tr'), td = crear('td', 'vacio', 'Sin puntos.'); td.colSpan = k.columnas.length + 2; tr.appendChild(td); body.appendChild(tr); }
+    filas.forEach((f) => {
+      const tr = crear('tr', 'pt-fila' + (EDITANDO ? ' editable' : '')); tr.title = EDITANDO ? `Modificar o borrar ${f[k.clave]}` : 'Ver en el visor'; tr.tabIndex = 0;
+      const td0 = crear('td', 'id'); td0.appendChild(crear('i')); td0.append(f[k.clave]); tr.appendChild(td0);
+      k.columnas.forEach(([c, , tipo]) => tr.appendChild(crear('td', tipo === 'n' ? 'n' : '', fmtCelda(f[c], tipo))));
+      const ir = () => EDITANDO ? abrirFormulario(k, f) : centrar(k, f); tr.addEventListener('click', ir); tr.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') ir(); });
+      body.appendChild(tr);
+      if (k.detalle && f[k.detalle]){ const d = crear('tr', 'det'), td = crear('td', '', (k.detalle_prefijo || '') + f[k.detalle].split(/\s+/).join(' · '));
+        td.colSpan = k.columnas.length + 1; d.appendChild(td); d.addEventListener('click', ir); body.appendChild(d); }
+      else tr.classList.add('sin-det');
+    });
+    tb.appendChild(body); div.appendChild(tb);
+    if (EDITANDO){ const b = crear('button', 'pt-b agregar', `+ Agregar a ${k.titulo.toLowerCase()}`); b.type = 'button'; b.addEventListener('click', () => abrirFormulario(k, null)); div.appendChild(b); }
+    if (k.nota) div.appendChild(crear('p', 'tabla-nota', k.nota));
+    cont.appendChild(div);
+  }
+}
+function pintarPuntos(){ pintar3d(); pintar2d(); pintarPanel(); }
+function centrar(k, f){
+  const E = num(f.x), N = num(f.y); if (!isFinite(E) || !isFinite(N)) return;
+  if (matchMedia('(max-width: 999px)').matches && stage.getBoundingClientRect().top < 0) stage.scrollIntoView({behavior: 'smooth', block: 'start'});
+  const pos = `${f[k.clave]}: E ${E.toLocaleString('fr-FR', {maximumFractionDigits: 1})}, N ${N.toLocaleString('fr-FR', {maximumFractionDigits: 1})}.`;
+  if (vistaActual === '2d'){
+    const q = enPlano(E, N); if (!q){ avisar(`${pos} Queda fuera del plano.`); return; }
+    const vp = visor2d.viewport; vp.panTo(vp.imageToViewportCoordinates(q.x, q.y)); if (vp.getZoom() < vp.getHomeZoom() * 3) vp.zoomTo(vp.getHomeZoom() * 3.5);
+    avisar(pos); return;
+  }
+  if (!enBloque(E, N)){ avisar(`${pos} Queda fuera de la maqueta 3D: míralo en el plano 2D.`); return; }
+  const q = enMaqueta(E, N); mv.cameraTarget = `${q.x}m ${q.y}m ${q.z}m`; avisar(pos);
+}
+
+/* Ventana de edición */
+function abrirModal(titulo, cuerpo, botones){
+  $('#ed-tit').textContent = titulo; const c = $('#ed-cuerpo'); c.innerHTML = ''; c.append(...[].concat(cuerpo));
+  const b = $('#ed-botones'); b.innerHTML = '';
+  botones.forEach((x) => { const e = crear('button', `ed-btn ${x.clase || ''}`, x.t); e.type = 'button'; e.addEventListener('click', x.fn); if (x.id) e.id = x.id; b.appendChild(e); });
+  $('#ed').hidden = false; document.body.classList.add('bloqueo');
+  setTimeout(() => { const f = c.querySelector('input,select'); if (f) f.focus(); }, 50);
+}
+function cerrarModal(){ $('#ed').hidden = true; if ($('#quien').hidden && $('#anota').hidden) document.body.classList.remove('bloqueo'); }
+$('#ed').addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarModal(); });
+function mensaje(titulo, txt){ abrirModal(titulo, crear('p', 'ed-txt', txt), [{t: 'Entendido', clase: 'prim', fn: cerrarModal}]); }
+function textoError(e){ const m = String((e && e.message) || e);
+  return m === 'clave' ? 'La clave de edición no es correcta o cambió. Vuelve a entrar con la clave nueva.'
+    : m === 'sin-conexion' ? 'No hay conexión a internet. Los cambios se guardan cuando vuelvas a tener señal; inténtalo de nuevo.'
+    : /^Ya existe/.test(m) ? `${m}: elige otro Id.` : /coordenadas/.test(m) ? m + '.' : `No se pudo guardar en la hoja compartida (${m}). Revisa la conexión e inténtalo de nuevo.`; }
+async function enviar(cuerpo){
+  if (!navigator.onLine) throw new Error('sin-conexion');
+  let j;
+  try { const r = await fetch(SRV, {method: 'POST', body: JSON.stringify(Object.assign({clave: CLAVE_ED, autor: REVISOR ? [REVISOR.nombre, REVISOR.entidad].filter(Boolean).join(' · ') : ''}, cuerpo))});
+    j = await r.json(); } catch (e) { throw new Error('sin respuesta del servicio'); }
+  if (!j.ok){ if (j.error === 'clave'){ CLAVE_ED = ''; EDITANDO = false; try { sessionStorage.removeItem(SS_CLAVE); } catch (e) {} } throw new Error(j.error || 'error'); }
+  if (j.datos){ ponerDatos(j.datos); ORIGEN = {tipo: 'hoja', fecha: j.actualizado || new Date().toISOString()};
+    guardar(LS_PUNTOS, {datos: j.datos, fecha: j.actualizado || '', leido: new Date().toISOString()}); pintarPuntos(); }
+  return j;
+}
+function pedirClave(luego){
+  const inp = crear('input'); inp.type = 'password'; inp.autocomplete = 'current-password'; inp.id = 'ed-clave';
+  const lab = crear('label', 'ed-campo', 'Clave de edición'); lab.appendChild(inp);
+  const err = crear('p', 'ed-error'); err.hidden = true;
+  const entrar = async () => {
+    const v = inp.value.trim(); if (!v){ inp.focus(); return; }
+    $('#ed-ok').disabled = true; err.hidden = true;
+    try { const r = await fetch(SRV, {method: 'POST', body: JSON.stringify({accion: 'probar', clave: v})}); const j = await r.json();
+      if (!j.ok) throw new Error(j.error);
+      CLAVE_ED = v; try { sessionStorage.setItem(SS_CLAVE, v); } catch (e) {} EDITANDO = true; cerrarModal(); pintarPanel();
+      avisar('Modo edición: toca una fila para modificarla o borrarla, o usa «+ Agregar».', 'ok'); if (luego) luego();
+    } catch (e) { err.textContent = e.message === 'clave' ? 'La clave no es correcta.' : 'No se pudo conectar con la hoja compartida. Revisa la conexión.'; err.hidden = false; $('#ed-ok').disabled = false; }
+  };
+  inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') entrar(); });
+  abrirModal('Editar los puntos de la propuesta', [crear('p', 'ed-txt', 'Escribe la clave que te dio el administrador del proyecto. Los cambios quedan guardados en la hoja compartida, con tu nombre, y los ve todo el que abra el visor.'), lab, err],
+    [{t: 'Cancelar', fn: cerrarModal}, {t: 'Entrar', clase: 'prim', id: 'ed-ok', fn: entrar}]);
+}
+function alternarEdicion(){
+  if (EDITANDO){ EDITANDO = false; pintarPanel(); avisar('Edición terminada.'); return; }
+  if (!SRV){ mensaje('La hoja compartida no está conectada', 'Para guardar cambios desde el visor falta conectar la hoja de Google compartida (ver COMO_ACTIVAR.txt en la carpeta del proyecto). Mientras tanto puedes cargar un Excel para ver los puntos aquí, sin guardarlos.'); return; }
+  if (CLAVE_ED){ EDITANDO = true; pintarPanel(); avisar('Modo edición: toca una fila para modificarla o borrarla, o usa «+ Agregar».', 'ok'); return; }
+  pedirClave();
+}
+function siguienteId(k){
+  const ids = (DATOS[k.id] || []).map((f) => f[k.clave]), m = ids.map((s) => /^(.*?)(\d+)$/.exec(s)).filter(Boolean);
+  if (!m.length) return k.prefijo_id || '';
+  const pref = m[m.length - 1][1], ancho = m[m.length - 1][2].length, max = Math.max(...m.filter((x) => x[1] === pref).map((x) => +x[2]));
+  return pref + String(max + 1).padStart(ancho, '0');
+}
+
+/* Formulario de un punto */
+function abrirFormulario(k, f, borrador){
+  const nuevo = !f, d = borrador || (f ? Object.assign({}, f) : Object.assign(Object.fromEntries(k.campos.map(([c]) => [c, ''])), {[k.clave]: siguienteId(k)}));
+  const form = crear('div', 'ed-form'), inputs = {};
+  k.campos.forEach(([c, t, tipo, req]) => {
+    const lab = crear('label', 'ed-campo' + (c === 'x' || c === 'y' ? ' media' : ''), t + (req ? ' *' : ''));
+    let inp;
+    if (tipo === 'sino'){ inp = crear('select'); [['', '—'], ['True', 'Sí'], ['False', 'No']].forEach(([v, x]) => { const o = crear('option', '', x); o.value = v; inp.appendChild(o); }); inp.value = sino(d[c]) || ''; }
+    else { inp = crear('input'); inp.value = d[c] || ''; if (tipo === 'n'){ inp.inputMode = 'decimal'; inp.autocomplete = 'off'; } }
+    inp.name = c; inputs[c] = inp; lab.appendChild(inp); form.appendChild(lab);
+    if (c === 'y'){
+      const fila = crear('div', 'ed-coord');
+      const bm = crear('button', 'pt-b', 'Marcar en el plano o la maqueta'); bm.type = 'button';
+      const bg = crear('button', 'pt-b', 'Usar mi GPS'); bg.type = 'button';
+      const nota = crear('p', 'ed-nota'); fila.append(bm, bg, nota); form.appendChild(fila);
+      const leerForm = () => { const o = Object.assign({}, d); Object.entries(inputs).forEach(([kk, i]) => { o[kk] = i.value.trim(); }); return o; };
+      const revisar = () => { const E = num(inputs.x.value), N = num(inputs.y.value);
+        nota.textContent = isFinite(E) && isFinite(N) ? (dentro(E, N) ? (enBloque(E, N) ? '' : 'Queda fuera de la maqueta 3D; se verá en el plano 2D.') : 'Queda fuera del plano y de la maqueta: revisa las coordenadas (MAGNA-SIRGAS Bogotá).') : ''; };
+      inputs.x.addEventListener('input', revisar); inputs.y.addEventListener('input', revisar); setTimeout(revisar, 0);
+      bm.addEventListener('click', () => { const o = leerForm(); elegirEnVista((E, N) => { o.x = String(r1(E)); o.y = String(r1(N)); abrirFormulario(k, f, o); }, () => abrirFormulario(k, f, o)); });
+      bg.addEventListener('click', () => {
+        if (!navigator.geolocation){ nota.textContent = 'Este navegador no da la ubicación.'; return; }
+        nota.textContent = 'Buscando señal de GPS…';
+        navigator.geolocation.getCurrentPosition((p) => { const [E, N] = aPlanas(p.coords.latitude, p.coords.longitude);
+          inputs.x.value = r1(E); inputs.y.value = r1(N); revisar(); nota.textContent = `Ubicación del GPS, precisión ±${Math.round(p.coords.accuracy)} m. ` + nota.textContent; },
+          (e) => { nota.textContent = e.code === 1 ? 'Permite el acceso a la ubicación en el navegador.' : 'No hay señal de GPS todavía; inténtalo al aire libre.'; },
+          {enableHighAccuracy: true, timeout: 25000, maximumAge: 5000});
+      });
+    }
+  });
+  const err = crear('p', 'ed-error'); err.hidden = true; form.appendChild(err);
+  const guardarFila = async () => {
+    const o = {}; k.campos.forEach(([c, t, tipo, req]) => { o[c] = inputs[c].value.trim(); });
+    const falta = k.campos.filter(([c, , , req]) => req && !o[c]).map(([, t]) => t);
+    const malos = k.campos.filter(([c, , tipo]) => tipo === 'n' && o[c] && !isFinite(num(o[c]))).map(([, t]) => t);
+    const idDup = (DATOS[k.id] || []).some((x) => x[k.clave] === o[k.clave] && (nuevo || x[k.clave] !== f[k.clave]));
+    const msg = falta.length ? `Falta: ${falta.join(', ')}.` : malos.length ? `Deben ser números: ${malos.join(', ')}.` : idDup ? `Ya existe ${o[k.clave]}: elige otro Id.` : '';
+    if (msg){ err.textContent = msg; err.hidden = false; return; }
+    k.campos.forEach(([c, , tipo]) => { if (tipo === 'n' && o[c]) o[c] = String(num(o[c])); });
+    if ('cruza_falla' in o && !o.cruza_falla && o.bloques_cortados) o.cruza_falla = o.bloques_cortados.includes('→') ? 'True' : 'False';
+    if (!nuevo && f[k.clave] !== o[k.clave]) o.__antes = f[k.clave];
+    await aplicar(k, [o], false, `${o[k.clave]} ${nuevo ? 'agregado' : 'guardado'}`, err);
+  };
+  const botones = [{t: 'Cancelar', fn: cerrarModal}, {t: nuevo ? 'Agregar' : 'Guardar', clase: 'prim', id: 'ed-ok', fn: guardarFila}];
+  if (!nuevo) botones.unshift({t: 'Borrar', clase: 'peligro', fn: () => confirmarBorrado(k, f)});
+  abrirModal(nuevo ? `Agregar a ${k.titulo.toLowerCase()}` : `Modificar ${f[k.clave]}`, form, botones);
+}
+async function aplicar(k, filas, reemplazar, okTxt, err){
+  const ok = $('#ed-ok'); if (ok) ok.disabled = true;
+  try {
+    if (SRV && EDITANDO){ const j = await enviar({accion: 'guardar', capa: k.id, filas, modo: reemplazar ? 'reemplazar' : 'actualizar'}); cerrarModal(); avisar(`${okTxt} en la hoja compartida.`, 'ok'); return j; }
+    // Sin hoja conectada: solo en este equipo
+    const lista = DATOS[k.id].slice();
+    filas.forEach((o) => { const clave = o.__antes || o[k.clave], i = lista.findIndex((x) => x[k.clave] === clave);
+      const limpio = normalizarFila(k, Object.assign({}, i >= 0 ? lista[i] : {}, o)); if (i >= 0) lista[i] = limpio; else lista.push(limpio); });
+    DATOS[k.id] = reemplazar ? lista.filter((x) => filas.some((o) => o[k.clave] === x[k.clave])) : lista;
+    ORIGEN = {tipo: 'local', fecha: ''}; pintarPuntos(); cerrarModal(); avisar(`${okTxt} (vista previa sin guardar).`, 'ok');
+  } catch (e) { if (err){ err.textContent = textoError(e); err.hidden = false; } else mensaje('No se guardó', textoError(e)); if (ok) ok.disabled = false; if (e.message === 'clave') pintarPanel(); }
+}
+function confirmarBorrado(k, f){
+  const id = f[k.clave];
+  abrirModal(`¿Borrar ${id}?`, crear('p', 'ed-txt', SRV && EDITANDO ? `${id} sale del visor y de la hoja compartida para todos. Queda una copia en la pestaña «Historial de cambios» de la hoja, por si hay que recuperarlo.` : `${id} sale de esta vista previa.`),
+    [{t: 'Cancelar', fn: cerrarModal}, {t: 'Borrar', clase: 'peligro', id: 'ed-ok', fn: async () => {
+      $('#ed-ok').disabled = true;
+      try { if (SRV && EDITANDO){ await enviar({accion: 'borrar', capa: k.id, ids: [id]}); avisar(`${id} borrado de la hoja compartida.`, 'ok'); }
+        else { DATOS[k.id] = DATOS[k.id].filter((x) => x[k.clave] !== id); ORIGEN = {tipo: 'local', fecha: ''}; pintarPuntos(); avisar(`${id} quitado de la vista previa.`, 'ok'); }
+        cerrarModal(); } catch (e) { mensaje('No se borró', textoError(e)); } }}]);
+}
+
+/* Marcar un punto tocando el plano 2D o la maqueta 3D */
+function elegirEnVista(ok, cancelar){ eligiendo = {ok, cancelar}; cerrarModal(); $('#elegir').hidden = false; stage.classList.add('eligiendo');
+  if (matchMedia('(max-width: 999px)').matches) stage.scrollIntoView({behavior: 'smooth', block: 'start'});
+  avisar('Toca el lugar del punto en el plano 2D o sobre la maqueta. Puedes acercar y mover la vista antes de tocar.'); }
+function terminarEleccion(E, N){ const e = eligiendo; eligiendo = null; $('#elegir').hidden = true; stage.classList.remove('eligiendo'); if (!e) return;
+  if (E === undefined) e.cancelar(); else e.ok(E, N); }
+$('#elegir-no').addEventListener('click', () => terminarEleccion());
+const deHoja = (xmm, ymm) => [M.E_min + (xmm - M.x_mm) / M.ancho_mm * (M.E_max - M.E_min), M.N_max - (ymm - M.y_mm) / M.alto_mm * (M.N_max - M.N_min)];
+function alClic2d(ev){
+  if (!eligiendo || !ev.quick || !PXMM) return; ev.preventDefaultAction = true;
+  const im = visor2d.viewport.viewportToImageCoordinates(visor2d.viewport.pointFromPixel(ev.position));
+  const [E, N] = deHoja(im.x / PXMM, im.y / PXMM); if (dentro(E, N)) terminarEleccion(E, N);
+}
+mv.addEventListener('click', (ev) => {
+  if (!eligiendo || !mv.positionAndNormalFromPoint) return;
+  const h = mv.positionAndNormalFromPoint(ev.clientX, ev.clientY); if (!h) return;
+  const [E, N] = deHoja(h.position.x * 1000 + H.ancho_mm / 2, h.position.z * 1000 + H.alto_mm / 2); if (dentro(E, N)) terminarEleccion(E, N);
+});
+
+/* Excel: cargar y descargar */
+async function cargarXLSX(){ if (!window.XLSX) await cargarScript('lib/xlsx.full.min.js'); }
+const normCab = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+const ALIAS = Object.assign({este: 'x', coord_x: 'x', coordenada_x: 'x', x_m: 'x', norte: 'y', coord_y: 'y', coordenada_y: 'y', y_m: 'y', cota: 'z'},
+  ...CAPAS_ED.map((k) => k.alias || {}));
+function capaDeColumnas(cab){
+  let mejor = null, puntos = 0;
+  CAPAS_ED.forEach((k) => { if (!cab.includes(k.clave) && !(k.clave_alterna && cab.includes(k.clave_alterna))) return;
+    const p = k.campos.filter(([c]) => cab.includes(c)).length + (cab.includes(k.clave) ? 2 : 0); if (p > puntos){ puntos = p; mejor = k; } });
+  return mejor && cab.includes('x') && cab.includes('y') ? mejor : null;
+}
+function analizarHoja(nombre, filasExcel){
+  if (!filasExcel.length) return {nombre, error: 'está vacía'};
+  const cabOrig = Object.keys(filasExcel[0]), mapa = {}; cabOrig.forEach((c) => { const n = normCab(c); mapa[c] = ALIAS[n] || n; });
+  const cab = Object.values(mapa), k = capaDeColumnas(cab);
+  if (!k) return {nombre, error: 'no se reconoció: necesita una columna de Id (pozo, trinchera o alternativa) y las columnas x e y'};
+  const usadas = k.campos.map(([c]) => c).filter((c) => cab.includes(c)), ignoradas = cabOrig.filter((c) => !/^__EMPTY/.test(c) && !k.campos.some(([x]) => x === mapa[c]));
+  const existentes = new Map((DATOS[k.id] || []).map((f) => [f[k.clave], f])), porAlterna = new Map((DATOS[k.id] || []).map((f) => [f[k.clave_alterna], f]));
+  const filas = [], cambios = [], nuevos = [], movidos = [], sinCoord = []; let iguales = 0; const vistos = new Set(); let sig = null;
+  filasExcel.forEach((fx) => {
+    const o = {}; Object.entries(fx).forEach(([c, v]) => { const m = mapa[c]; if (usadas.includes(m)) o[m] = v instanceof Date ? v.toISOString().slice(0, 10) : String(v).trim(); });
+    if (!o[k.clave] && k.clave_alterna && o[k.clave_alterna]){ const p = porAlterna.get(o[k.clave_alterna]);
+      if (p) o[k.clave] = p[k.clave]; else { sig = sig ? sig.replace(/\d+$/, (d) => String(+d + 1).padStart(d.length, '0')) : siguienteId(k); o[k.clave] = sig; } }
+    if (!o[k.clave]) return;
+    if (!isFinite(num(o.x)) || !isFinite(num(o.y))){ sinCoord.push(o[k.clave]); return; }
+    if (vistos.has(o[k.clave])) return; vistos.add(o[k.clave]);
+    k.campos.forEach(([c, , tipo]) => { if (tipo === 'n' && o[c] && isFinite(num(o[c]))) o[c] = String(num(o[c])); if (tipo === 'sino' && o[c]) o[c] = sino(o[c]); });
+    if (usadas.includes('bloques_cortados') && !usadas.includes('cruza_falla') && k.campos.some(([c]) => c === 'cruza_falla')) o.cruza_falla = (o.bloques_cortados || '').includes('→') ? 'True' : 'False';
+    const ant = existentes.get(o[k.clave]);
+    if (!ant){ nuevos.push(o[k.clave]); filas.push(o); return; }
+    const dm = Math.hypot(num(o.x) - num(ant.x), num(o.y) - num(ant.y));
+    const dif = Object.keys(o).filter((c) => c !== k.clave && c !== 'x' && c !== 'y' && String(ant[c] || '') !== String(o[c] || '') && !(isFinite(num(ant[c])) && isFinite(num(o[c])) && Math.abs(num(ant[c]) - num(o[c])) < 1e-6));
+    if (!dif.length && dm <= 0.05){ iguales++; filas.push(o); return; }
+    if (dm > 5) movidos.push(`${o[k.clave]} (${Math.round(dm)} m)`);
+    const nom = (c) => (k.campos.find((x) => x[0] === c) || [c, c])[1].replace(/,.*$/, '');
+    cambios.push(`${o[k.clave]}${o[k.clave_alterna] && k.clave_alterna ? ' (' + o[k.clave_alterna] + ')' : ''}: ` + dif.map((c) => `${nom(c)} ${fmtCelda(ant[c], (k.campos.find((x) => x[0] === c) || [])[2])} → ${fmtCelda(o[c], (k.campos.find((x) => x[0] === c) || [])[2])}`).concat(dm > 0.05 ? [`se mueve ${dm < 1 ? dm.toFixed(2) : Math.round(dm)} m`] : []).join('; '));
+    filas.push(o);
+  });
+  const faltan = k.campos.map(([c]) => c).filter((c) => !usadas.includes(c) && !(c === 'cruza_falla' && usadas.includes('bloques_cortados')));
+  const sobran = [...existentes.keys()].filter((id) => !vistos.has(id));
+  return {nombre, k, filas, cambios, nuevos, movidos, sinCoord, iguales, ignoradas, faltan, sobran};
+}
+async function cargarArchivo(file){
+  avisar(`Leyendo «${file.name}»…`);
+  try { await cargarXLSX(); } catch (e) { mensaje('No se pudo abrir el archivo', 'Falta la biblioteca para leer Excel. Revisa la conexión e inténtalo de nuevo.'); return; }
+  let libro; try { libro = XLSX.read(await file.arrayBuffer(), {type: 'array', cellDates: true}); } catch (e) { mensaje('No se pudo abrir el archivo', 'El archivo no es un Excel (.xlsx o .xls) ni un CSV que se pueda leer.'); return; }
+  const hojas = libro.SheetNames.map((n) => analizarHoja(n, XLSX.utils.sheet_to_json(libro.Sheets[n], {defval: '', raw: true})));
+  const buenas = hojas.filter((h) => !h.error && h.filas.length);
+  const cuerpo = [crear('p', 'ed-txt', `Archivo «${file.name}». Revisa lo que cambia antes de guardar.`)], reemplazos = new Map();
+  hojas.forEach((h) => {
+    const sec = crear('div', 'imp');
+    if (h.error){ sec.appendChild(crear('p', 'imp-tit', `Hoja «${h.nombre}»: ${h.error}.`)); cuerpo.push(sec); return; }
+    sec.appendChild(crear('p', 'imp-tit', `Hoja «${h.nombre}» → ${h.k.titulo}`));
+    sec.appendChild(crear('p', '', `${h.filas.length} puntos: ${h.nuevos.length} nuevos${h.nuevos.length ? ' (' + h.nuevos.join(', ') + ')' : ''}, ${h.cambios.length} con cambios, ${h.iguales} iguales.`));
+    if (h.cambios.length){ const ul = crear('ul', 'imp-lista'); h.cambios.slice(0, 15).forEach((c) => ul.appendChild(crear('li', '', c))); if (h.cambios.length > 15) ul.appendChild(crear('li', '', `… y ${h.cambios.length - 15} más.`)); sec.appendChild(ul); }
+    if (h.movidos.length && h.faltan.length) sec.appendChild(crear('p', 'imp-alerta', `Se movieron ${h.movidos.join(', ')}. El archivo no trae ${h.faltan.join(', ')}: esos datos se conservan del registro anterior y pueden ya no corresponder. Revísalos después con ✎.`));
+    if (h.sinCoord.length) sec.appendChild(crear('p', 'imp-alerta', `Sin coordenadas válidas, no se cargan: ${h.sinCoord.join(', ')}.`));
+    if (h.ignoradas.length) sec.appendChild(crear('p', 'imp-nota', `Columnas que no se usan: ${h.ignoradas.join(', ')}.`));
+    if (h.sobran.length){ const lab = crear('label', 'imp-check'), cb = crear('input'); cb.type = 'checkbox'; lab.append(cb, ` Borrar de la capa ${h.sobran.length === 1 ? 'el punto que no está' : 'los ' + h.sobran.length + ' puntos que no están'} en esta hoja (${h.sobran.slice(0, 8).join(', ')}${h.sobran.length > 8 ? '…' : ''})`); reemplazos.set(h, cb); sec.appendChild(lab); }
+    cuerpo.push(sec);
+  });
+  const err = crear('p', 'ed-error'); err.hidden = true; cuerpo.push(err);
+  if (!buenas.length){ abrirModal('Nada que cargar', cuerpo, [{t: 'Cerrar', clase: 'prim', fn: cerrarModal}]); avisar(''); return; }
+  const ejecutar = async () => {
+    const ok = $('#ed-ok'); ok.disabled = true; let n = 0;
+    try { for (const h of buenas){ const rep = reemplazos.has(h) && reemplazos.get(h).checked;
+        if (SRV && EDITANDO) await enviar({accion: 'guardar', capa: h.k.id, filas: h.filas, modo: rep ? 'reemplazar' : 'actualizar'});
+        else { const lista = DATOS[h.k.id].slice();
+          h.filas.forEach((o) => { const i = lista.findIndex((x) => x[h.k.clave] === o[h.k.clave]); const v = normalizarFila(h.k, Object.assign({}, i >= 0 ? lista[i] : {}, o)); if (i >= 0) lista[i] = v; else lista.push(v); });
+          DATOS[h.k.id] = rep ? lista.filter((x) => h.filas.some((o) => o[h.k.clave] === x[h.k.clave])) : lista; ORIGEN = {tipo: 'local', fecha: ''}; }
+        n += h.filas.length; }
+      pintarPuntos(); cerrarModal(); avisar(SRV && EDITANDO ? `Listo: ${n} puntos guardados en la hoja compartida.` : `Vista previa con ${n} puntos del archivo, sin guardar.`, 'ok');
+    } catch (e) { err.textContent = textoError(e); err.hidden = false; ok.disabled = false; }
+  };
+  const botones = [{t: 'Cancelar', fn: cerrarModal}];
+  if (SRV && EDITANDO) botones.push({t: 'Guardar en la hoja compartida', clase: 'prim', id: 'ed-ok', fn: ejecutar});
+  else if (SRV) botones.push({t: 'Entrar con la clave y guardar', clase: 'prim', id: 'ed-ok', fn: () => pedirClave(() => cargarArchivo(file))});
+  else botones.push({t: 'Ver en el visor (sin guardar)', clase: 'prim', id: 'ed-ok', fn: ejecutar});
+  abrirModal('Cargar puntos desde Excel', cuerpo, botones); avisar('');
+}
+async function descargarExcel(){
+  try { await cargarXLSX(); } catch (e) { avisar('No se pudo preparar el Excel: revisa la conexión.', 'mal'); return; }
+  const wb = XLSX.utils.book_new();
+  CAPAS_ED.forEach((k) => { const filas = (DATOS[k.id] || []).map((f) => Object.fromEntries(k.campos.map(([c, , tipo]) => [c, tipo === 'n' && isFinite(num(f[c])) ? num(f[c]) : f[c]])));
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(filas, {header: k.campos.map(([c]) => c)}), k.titulo.slice(0, 31)); });
+  const d = new Date(), z = (n) => String(n).padStart(2, '0');
+  XLSX.writeFile(wb, `Vidal_RB_puntos_${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}.xlsx`);
+}
+$('#pt-editar').addEventListener('click', alternarEdicion);
+$('#pt-cargar').addEventListener('click', () => { $('#pt-archivo').value = ''; $('#pt-archivo').click(); });
+$('#pt-archivo').addEventListener('change', (e) => { const f = e.target.files && e.target.files[0]; if (f) cargarArchivo(f); });
+$('#pt-bajar').addEventListener('click', descargarExcel);
+$('#pt-recargar').addEventListener('click', async () => { avisar('Actualizando los puntos…'); await cargarPuntos(); avisar(ORIGEN.tipo === 'hoja' ? 'Puntos actualizados desde la hoja compartida.' : textoOrigen(), ORIGEN.tipo === 'hoja' ? 'ok' : ''); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && SRV && !EDITANDO && $('#ed').hidden) cargarPuntos(); });
+if (!CAPAS_ED.length) $('#puntos').hidden = true; else cargarPuntos();
+
+/* Marcas en la imagen que se anota (las etiquetas HTML no salen en la captura del visor) */
+function dibujarMarcas(x, k){
+  const o = (vistaActual === '2d' ? $('#osd') : mv).getBoundingClientRect(), fuente = getComputedStyle(document.body).getPropertyValue('--texto') || 'sans-serif';
+  const marca = (cx, cy, color, forma, r) => { x.beginPath(); if (forma === 'circulo' || !forma) x.arc(cx, cy, r, 0, 2 * Math.PI); else x.rect(cx - r, cy - r, 2 * r, 2 * r);
+    x.lineWidth = 2 * k; x.strokeStyle = '#fff'; x.fillStyle = forma === 'cuadro-hueco' ? '#fff' : color; x.fill(); x.stroke();
+    if (forma === 'cuadro-hueco'){ x.beginPath(); x.rect(cx - r + 1.5 * k, cy - r + 1.5 * k, 2 * r - 3 * k, 2 * r - 3 * k); x.lineWidth = 2.5 * k; x.strokeStyle = color; x.stroke(); } };
+  x.save(); x.textBaseline = 'middle';
+  if (vistaActual === '3d'){
+    lineasPozos(k).forEach((l) => { x.lineCap = 'round'; x.strokeStyle = 'rgba(255,255,255,.75)'; x.lineWidth = 5 * k; x.beginPath(); x.moveTo(l.x1, l.y1); x.lineTo(l.x2, l.y2); x.stroke();
+      x.strokeStyle = l.color; x.lineWidth = 2.4 * k; x.beginPath(); x.moveTo(l.x1, l.y1); x.lineTo(l.x2, l.y2); x.stroke(); });
+    mv.querySelectorAll('.et').forEach((e) => { if (e.hidden || !e.hasAttribute('data-visible')) return;
+      const r = e.getBoundingClientRect(), cx = (r.left - o.left) * k, cy = (r.top - o.top) * k, color = e.style.getPropertyValue('--c') || '#c62828';
+      const forma = ['cuadro', 'cuadro-hueco'].find((c) => e.classList.contains(c)) || 'circulo'; marca(cx, cy, color, forma, 5 * k);
+      const s = e.querySelector('span'); if (!s || e.classList.contains('sin-texto') || e.classList.contains('solo-punto')) return;
+      x.font = `600 ${11 * k}px ${fuente}`; const w = x.measureText(s.textContent).width + 10 * k, h = 17 * k;
+      x.fillStyle = color; x.fillRect(cx - w / 2, cy - 9 * k - h, w, h); x.fillStyle = e.style.getPropertyValue('--t') || '#fff'; x.textAlign = 'center'; x.fillText(s.textContent, cx, cy - 9 * k - h / 2); });
+  } else {
+    $('#osd').querySelectorAll('.pt2d').forEach((e) => { const r = e.getBoundingClientRect(), cx = (r.left - o.left) * k, cy = (r.top - o.top) * k;
+      if (cx < 0 || cy < 0 || cx > x.canvas.width || cy > x.canvas.height) return;
+      const color = e.style.getPropertyValue('--c'), forma = ['cuadro', 'cuadro-hueco'].find((c) => e.classList.contains(c)) || 'circulo'; marca(cx, cy, color, forma, 6 * k);
+      const s = e.querySelector('span'); if (!s) return; x.font = `600 ${11 * k}px ${fuente}`; x.textAlign = 'left';
+      x.lineWidth = 3 * k; x.strokeStyle = '#fff'; x.strokeText(s.textContent, cx + 10 * k, cy); x.fillStyle = color; x.fillText(s.textContent, cx + 10 * k, cy); });
+  }
+  x.restore();
+}
 </script>
 </body>
 </html>
