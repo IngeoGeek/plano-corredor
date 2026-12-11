@@ -1,6 +1,6 @@
 /* Vidal RB · maqueta 3D del pozo PAD1 y los mantos de más de 1 m. Único archivo que se edita a mano. */
 self.PLANO = {
-  version: 10,
+  version: 11,
   titulo: 'Vidal RB · Pozo PAD1',
   subtitulo: 'Mantos de carbón de más de 1 m · línea de sección L-0 · predio Vidal (Río Blanco), contrato FHD-161',
   color: '#014f7d',
@@ -16,7 +16,7 @@ self.PLANO = {
     { archivo: 'etiquetas/pozos.csv', campo: 'nombre', grupo: 'Pozos', color: '#b23a1c' }
   ],
   // Hoja de Google compartida (Apps Script publicado como app web). Con la URL vacía el visor usa los CSV de propuesta/.
-  servicio: { url: '' },
+  servicio: { url: 'https://script.google.com/macros/s/AKfycbxhBwLbrpbTDAkwmW7Y9_AuLKWygmgE41XpP6_Db-JttjroP5JNiEEl6RWoOoDAIrFV3Q/exec' },
   // Puntos que se editan desde el visor. Columnas = encabezados de la hoja y de los CSV.
   // tipo: n = número, sino = Sí/No; obligatorio = true. simbolo: circulo, cuadro o cuadro-hueco.
   capas_editables: [
