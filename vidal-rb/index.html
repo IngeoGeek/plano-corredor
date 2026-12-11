@@ -92,6 +92,7 @@ h2{font:600 .8rem/1.2 var(--texto);margin:0 0 10px;color:var(--tinta);text-trans
 .tabla-p tbody tr:last-child td{border-bottom:0}
 .tabla-p .id{font-weight:600;white-space:nowrap}
 .tabla-p .id i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:1px}
+#tablas .bloque{overflow-x:auto}
 .tabla-nota{margin:8px 0 0;font-size:.76rem;color:var(--gris)}
 .capas{display:flex;flex-wrap:wrap;gap:6px}
 .capa{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--linea);background:var(--hoja);border-radius:3px;padding:6px 10px;font-size:.88rem;cursor:pointer}
@@ -477,9 +478,9 @@ cargarEtiquetas();
 
 /* ---------- Tablas de la propuesta desde CSV (config.js → tablas) ---------- */
 async function cargarTablas(){
-  const fmt = (v, tipo) => { v = (v || '').trim();
+  const fmt = (v, tipo) => { v = (v || '').trim(); if (!v) return '—';
     if (/^(true|false)$/i.test(v)) return /^true$/i.test(v) ? 'Sí' : 'No';
-    if (tipo === 'n' && isFinite(parseFloat(v))) return Number(v).toLocaleString('es-CO', {maximumFractionDigits: 1});
+    if (tipo === 'n' && isFinite(parseFloat(v))) return Number(v).toLocaleString('fr-FR', {maximumFractionDigits: 1});
     return v.replace(/\s*→\s*/g, '→'); };
   for (const t of (C.tablas || [])){
     try {

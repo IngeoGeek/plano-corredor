@@ -1,0 +1,4 @@
+trinchera,alternativa,bloque,manto,x,y,dist_original_m,dist_borde_pit_m,en_talud_del_pit
+T-01,T-01a,Z1.6,M230,1032407.5,1206867.5,34,0.5,True
+T-01,T-01b,Z1.6,M230,1032267.5,1206797.5,184,142.2,False
+T-04,T-04b,Z1.6,M240,1032207.5,1206672.5,317,236.8,False
