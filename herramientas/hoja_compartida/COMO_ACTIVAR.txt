@@ -1,0 +1,45 @@
+VIDAL RB · HOJA COMPARTIDA DE PUNTOS (pozos, trincheras y alternativas)
+
+Qué hace
+Con la hoja activada, el visor (https://ingeogeek.github.io/plano-corredor/vidal-rb/) lee los puntos de una hoja de
+Google en lugar de los archivos publicados. Desde el panel «Propuesta de exploración» se puede:
+- Agregar un punto escribiendo sus coordenadas, tocando el plano 2D o la maqueta, o con el GPS del celular.
+- Modificar o borrar un punto tocando su fila (en modo edición).
+- Cargar un Excel o CSV con muchos puntos: el visor muestra qué entra, qué cambia y qué queda igual antes de guardar.
+- Descargar todo en Excel.
+Para editar se pide una clave. Leer no la necesita. Cada cambio queda en la pestaña «Historial de cambios» con la
+fecha, quién lo hizo y cómo estaba antes, de modo que un borrado se puede recuperar. La misma hoja guarda el
+registro de quién entra a revisar (pestaña «Revisiones»); reemplaza la carpeta registro_revisiones.
+
+Activación (una sola vez, unos 10 minutos)
+1. Con la cuenta de Google que va a administrar el proyecto, crea una hoja de cálculo nueva (sheets.new) y llámala
+   «Vidal RB · puntos y revisiones».
+2. En la hoja: Extensiones > Apps Script. Borra lo que aparece en el editor y pega todo el contenido de Codigo.gs.
+3. En la línea 9 cambia CAMBIA-ESTA-CLAVE por la clave de edición que vas a repartir (por ejemplo VidalRB-2026).
+   Guarda con Ctrl + S.
+4. Arriba, en la lista de funciones, elige «inicializar» y pulsa ▶ Ejecutar. Google pide permisos:
+   Revisar permisos > tu cuenta > Configuración avanzada > Ir a (nombre del proyecto) > Permitir.
+   Al terminar, la hoja tiene las pestañas Pozos propuestos, Trincheras propuestas, Alternativas de trinchera,
+   Historial de cambios y Revisiones, con los puntos que hoy muestra el visor.
+5. Implementar > Nueva implementación > en el engranaje elige «Aplicación web».
+   Ejecutar como: Yo. Quién tiene acceso: Cualquier persona. Pulsa Implementar y copia la URL que termina en /exec.
+6. Envía esa URL para conectarla al visor (va en config.js: servicio: { url: '...' }). Desde ese momento el visor
+   lee la hoja y el botón «Editar puntos» pide la clave.
+
+Cambiar la clave más adelante
+Cambia la línea 9, guarda, y luego Implementar > Gestionar implementaciones > lápiz > Versión: Nueva versión >
+Implementar. La URL no cambia. Quien tenga la clave anterior deberá escribir la nueva.
+
+Editar directamente en la hoja
+También se puede escribir en la hoja de Google: se respetan las mismas columnas (no cambies los encabezados de la
+fila 1). El visor toma los cambios al abrirse o al pulsar «Actualizar». Esos cambios no quedan en el historial.
+
+Columnas
+Pozos propuestos: pozo, x, y, z, prof_m, n_mantos, bloques_cortados, cruza_falla, ganancia_m3, mantos
+Trincheras propuestas: trinchera, bloque, manto, x, y, long_afloramiento_m, en_restriccion, en_bosque_despejado
+Alternativas de trinchera: trinchera, alternativa, bloque, manto, x, y, dist_original_m, dist_borde_pit_m, en_talud_del_pit
+Coordenadas en MAGNA-SIRGAS / Colombia Bogotá (EPSG:3116). Al cargar un Excel también se reconocen hole_id (pozo),
+max_depth (prof_m), este (x) y norte (y). Un Excel de trincheras sin columna «trinchera» se cruza por el manto.
+
+Datos para QGIS
+La URL /exec seguida de ?accion=csv&capa=pozos (o trincheras, o alternativas) entrega la capa en CSV.
