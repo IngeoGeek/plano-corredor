@@ -247,3 +247,31 @@ function anotarMedida(ctx,k){
   const y=Math.max(4,Math.min((a.y+b.y)/2+12,ctx.canvas.height/k-30));
   ctx.fillStyle='#13293c';ctx.fillRect(x,y,width,26);ctx.fillStyle='white';ctx.fillText(txt,x+8,y+18);ctx.restore();
 }
+
+// Algunos equipos de campo admiten el plano, pero carecen de aceleración 3D.
+function admiteWebGL(){
+  try{
+    const gl=document.createElement('canvas').getContext('webgl2');
+    if(!gl)return false;
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return true;
+  }catch{return false}
+}
+function soloPlano(motivo){
+  const activar=()=>{
+    cambiar('2d');
+    const boton=$('#m-3d');
+    boton.title=motivo;
+    boton.addEventListener('click',ev=>{
+      ev.stopImmediatePropagation();avisar(motivo,'mal');
+    },true);
+    avisar(motivo);
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',activar,{once:true});
+  else activar();
+}
+if(admiteWebGL()){
+  import('./lib/model-viewer.min.js').catch(()=>soloPlano('No se pudo cargar el visor 3D. Comprueba tu conexión y recarga la página.'));
+}else{
+  soloPlano('Se abrió el plano 2D. Para ver la maqueta, usa un navegador con WebGL 2 y aceleración gráfica.');
+}

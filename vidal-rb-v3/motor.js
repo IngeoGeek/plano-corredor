@@ -266,7 +266,7 @@ function alPosicion(p){
   const [E, N] = aPlanas(p.coords.latitude, p.coords.longitude); ultimoEN = [E, N];
   const prec = Math.round(p.coords.accuracy || 0);
   posModelo = enMaqueta(E, N); posPlano = enPlano(E, N);
-  if (posModelo){ mv.updateHotspot({name: 'hotspot-yo', position: `${posModelo.x}m ${posModelo.y + 0.002}m ${posModelo.z}m`}); $('#yo').hidden = false; }
+  if (posModelo && mv.updateHotspot){ mv.updateHotspot({name: 'hotspot-yo', position: `${posModelo.x}m ${posModelo.y + 0.002}m ${posModelo.z}m`}); $('#yo').hidden = false; }
   else $('#yo').hidden = true;
   ponerPin2d();
   if (dentro(E, N)) avisar(`Usted está aquí: E ${Math.round(E).toLocaleString('es-CO')}, N ${Math.round(N).toLocaleString('es-CO')} (±${prec} m).`, 'ok');
