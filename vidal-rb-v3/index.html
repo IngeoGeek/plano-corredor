@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0959a8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-192.png">
+<title>Vidal RB · Visor geológico</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="visor.css">
+<script src="config.js"></script>
+<script type="module" src="lib/model-viewer.min.js"></script>
+<script src="lib/openseadragon.min.js" defer></script>
+</head>
+<body>
+<header class="barra">
+  <img id="barra-logo" alt="" hidden>
+  <div class="tit"><h1 id="titulo"></h1><p class="sub" id="subtitulo"></p></div>
+  <div class="utilities">
+    <button id="guardar" data-ico="download" title="Guardar para usar sin conexión" aria-label="Guardar para usar sin conexión"><span>Guardar sin conexión</span></button>
+    <button id="perfil" data-ico="user" title="Identificar revisor" aria-label="Identificar revisor"><span>Revisor</span></button>
+    <button id="anotar" data-ico="pen" aria-label="Anotar vista"><span>Anotar vista</span></button>
+  </div>
+</header>
+
+<main class="mesa">
+  <section class="visor" id="stage" aria-label="Visor">
+    <model-viewer id="mv" class="vista"
+      ar ar-modes="webxr quick-look" ar-scale="fixed" ar-placement="floor"
+      camera-controls disable-tap touch-action="none" environment-image="neutral" exposure="0.95" tone-mapping="neutral"
+      shadow-intensity="0.35" shadow-softness="1"
+      camera-orbit="0deg 50deg auto" min-camera-orbit="auto 0deg 0.15m" max-camera-orbit="auto 89deg 5m"
+      field-of-view="22deg" interaction-prompt="none">
+      <span slot="ar-button" hidden></span>
+      <button class="yo" slot="hotspot-yo" id="yo" data-position="0m 0m 0m" data-normal="0m 1m 0m" hidden><span>Usted está aquí</span></button>
+    </model-viewer>
+    <svg id="pozos3d" aria-hidden="true"></svg>
+    <div id="osd" class="vista" hidden></div>
+    <div class="modos" role="group" aria-label="Tipo de vista">
+      <button id="m-3d" data-ico="cube" type="button" aria-pressed="true">Maqueta 3D</button>
+      <button id="m-2d" data-ico="map" type="button" aria-pressed="false">Plano 2D</button>
+    </div>
+    <div id="presets" role="group" aria-label="Posición de cámara">
+      <button data-cam="general" data-ico="orbit" aria-pressed="true">General</button>
+      <button data-cam="planta" data-ico="top" aria-pressed="false">Planta</button>
+      <button data-cam="corte" data-ico="cut" aria-pressed="false">Corte L-0</button>
+    </div>
+    <div id="progreso" role="status">Cargando maqueta…</div>
+    <div id="avisoBox"><p id="aviso" role="status"></p><button id="dismiss" aria-label="Cerrar aviso" data-ico="close"></button></div>
+    <div class="herr">
+      <button class="icono" id="home" data-ico="home" aria-label="Volver a la vista inicial" title="Vista inicial"></button>
+      <button class="icono" id="regla" data-ico="ruler" aria-label="Medir distancia en el plano 2D" aria-pressed="false" title="Medir distancia en el plano 2D"></button>
+      <button class="icono anotar" id="btn-anotar" type="button" aria-label="Anotar sobre esta vista" title="Anotar sobre esta vista">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
+      </button>
+      <button class="icono" id="btn-mas" type="button" aria-label="Acercar el plano" title="Acercar" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button class="icono" id="btn-menos" type="button" aria-label="Alejar el plano" title="Alejar" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+      </button>
+      <button class="icono" id="btn-gps" type="button" aria-pressed="false" aria-label="Mostrar mi ubicación" title="Mi ubicación">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
+      </button>
+      <button class="icono" id="btn-full" type="button" aria-pressed="false" aria-label="Pantalla completa" title="Pantalla completa">
+        <svg id="ico-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>
+    </div>
+    <div class="instr">
+      <div class="norte" title="Norte"><svg id="flecha-norte" viewBox="0 0 40 40" aria-label="Flecha de norte" role="img">
+        <text x="20" y="10.5" text-anchor="middle" font-size="10" font-weight="600" font-family="IBM Plex Sans Condensed, Arial Narrow, sans-serif" fill="#1c252b">N</text>
+        <path d="M20 13 L25.5 29 L20 26 L14.5 29 Z" fill="#1c252b"/><path d="M20 26 L25.5 29 L20 37 L14.5 29 Z" fill="none" stroke="#1c252b" stroke-width="1.1" stroke-linejoin="round"/></svg></div>
+      <div class="escala" id="escala" hidden><div class="barra-esc" id="barra-esc"></div><span id="txt-esc"></span></div>
+    </div>
+    <button class="ra-btn" id="btn-ra" data-ico="cube" aria-label="Ver en realidad aumentada" type="button" hidden>Ver en RA</button>
+    <svg id="tramo" aria-hidden="true"></svg>
+    <div id="medicion" hidden><span role="status"></span><button data-ico="reset" title="Repetir medición" aria-label="Repetir medición"></button><button data-ico="close" title="Terminar" aria-label="Terminar medición"></button></div>
+    <div class="elegir" id="elegir" hidden role="status"><span>Toca el lugar del punto</span><button id="elegir-no" type="button">Cancelar</button></div>
+    <div id="estadoMapa"><span id="ubicacion" data-ico="pin">Río Blanco · FHD-161</span><span id="guia">Arrastra para girar · Usa la rueda para acercar</span><span id="sistema">MAGNA-SIRGAS · EPSG:3116</span></div>
+  </section>
+
+  <aside class="rotulo" aria-label="Panel de consulta">
+    <nav id="tabs" aria-label="Secciones del proyecto">
+      <button aria-controls="layers" data-ico="layers" aria-pressed="true">Capas</button>
+      <button aria-controls="points" data-ico="pin" aria-pressed="false">Puntos</button>
+      <button aria-controls="info" data-ico="file" aria-pressed="false">Ficha</button>
+      <button id="plegar" data-ico="chevron" aria-label="Plegar o desplegar panel" aria-expanded="true"></button>
+    </nav>
+    <div class="scroll">
+    <section id="layers">
+      <div class="bloque" id="bloque-capas">
+        <div class="linea"><h2>Capas visibles</h2><button class="lnk" id="todas">Ocultar todas</button></div>
+        <div class="capas" id="capas" role="group" aria-label="Visibilidad de etiquetas y puntos"></div>
+        <button id="ver-puntos" data-ico="search">Buscar puntos</button>
+      </div>
+      <div class="bloque" id="terreno">
+        <div class="linea"><h2>Terreno noreste</h2><button id="restaurar" class="lnk" data-ico="reset">Restablecer</button></div>
+        <label for="alpha">Opacidad <output for="alpha" id="valor">32 %</output></label>
+        <input type="range" min="0" max="100" value="32" id="alpha">
+        <div class="escala-rango"><span>Transparente</span><span>Opaco</span></div>
+      </div>
+      <div class="bloque" id="leyenda">
+        <h2>Límites del plano</h2>
+        <p><i></i>Predio Vidal</p><p><i></i>Licencia ambiental</p>
+      </div>
+    </section>
+    <section id="points" hidden>
+    <div class="bloque buscador">
+      <label data-ico="search"><input type="search" id="buscar" aria-label="Buscar puntos" placeholder="ID, manto o bloque"></label>
+      <select id="tipo" aria-label="Filtrar por tipo"><option value="">Todos los puntos</option></select>
+      <div id="cuantos" role="status"></div>
+    </div>
+    <div id="puntos">
+      <div class="bloque">
+        <h2>Propuesta de exploración</h2>
+        <p class="pt-origen" id="pt-origen">Cargando los puntos…</p>
+        <div class="pt-acc">
+          <button class="pt-b" id="pt-editar" type="button" aria-pressed="false">Editar puntos</button>
+          <button class="pt-b" id="pt-cargar" type="button">Cargar Excel</button>
+          <button class="pt-b" id="pt-bajar" type="button">Descargar Excel</button>
+          <button class="lnk" id="pt-recargar" type="button">Actualizar</button>
+        </div>
+        <p class="pt-quien" id="pt-quien" hidden></p>
+        <input type="file" id="pt-archivo" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" hidden>
+      </div>
+      <div id="pt-tablas"></div>
+    </div>
+    <div id="tablas"></div>
+    </section>
+    <section id="info" hidden>
+    <div class="bloque"><h2>Vidal RB · Pozo PAD1</h2><p id="proyecto"></p></div>
+    <div class="bloque"><h2>Ficha técnica</h2><dl class="ficha" id="ficha"></dl></div>
+    <div class="bloque" id="bloque-revisor" hidden><h2>Revisión</h2><div class="revisor"><span>Revisa: <b id="revisor-nombre"></b></span><button class="lnk" id="btn-revisor" type="button">Cambiar</button></div></div>
+    <div class="bloque acciones">
+      <button class="lnk" id="btn-offline" type="button">Guardar para usar sin internet</button>
+      <button class="lnk" id="btn-instalar" type="button" hidden>Instalar como aplicación</button>
+      <a id="dl-usdz" download hidden>Descargar maqueta para iPhone (.usdz)</a>
+    </div>
+    <div class="bloque elaboro" id="elaboro" hidden><h2>Elaboró</h2><p class="nombre" id="elaboro-nombre"></p><ul id="elaboro-titulos"></ul></div>
+    <p class="credito">Visor 3D: model-viewer (Google). Plano 2D: OpenSeadragon. Lectura de Excel: SheetJS (<a href="lib/xlsx.LICENSE.txt">Apache 2.0</a>). En celulares sin el visor de realidad aumentada de Google se usa el motor 8th Wall de Niantic Spatial, Inc., bajo el <a href="lib/8thwall/LICENSE">XR Engine License Agreement</a>, sin garantías de ningún tipo.</p>
+    <div class="firma" id="pie" hidden><img id="pie-img" alt=""><span id="pie-texto"></span></div>
+
+    </section>
+    </div>
+    <footer id="origen" data-ico="database"><span id="fuente" role="status">Leyendo propuesta…</span><button data-ico="refresh" aria-label="Actualizar datos" title="Actualizar datos" id="sync"></button></footer>
+  </aside>
+</main>
+<div id="yo2d" class="yo" hidden><span>Usted está aquí</span></div>
+
+<!-- Quién revisa -->
+<div id="quien" hidden role="dialog" aria-modal="true" aria-labelledby="q-titulo">
+  <form class="q-caja" id="q-form">
+    <header><img id="q-logo" alt="" hidden><strong id="q-titulo">Datos del revisor</strong></header>
+    <div class="q-cuerpo">
+      <p>Tu nombre aparecerá en las vistas que anotes y en el historial de los cambios que guardes en la hoja compartida.</p>
+      <label>Nombre<input id="q-nombre" name="nombre" autocomplete="name" required maxlength="80"></label>
+      <label>Cargo o entidad <span style="font-weight:400;color:var(--gris)">(opcional)</span><input id="q-entidad" name="entidad" autocomplete="organization" maxlength="80"></label>
+      <button type="submit">Guardar nombre</button><button type="button" id="cancelar-nombre">Cancelar</button>
+      <small id="q-aviso">Este navegador recordará tu nombre y entidad para la próxima revisión.</small>
+    </div>
+  </form>
+</div>
+
+<!-- Edición de puntos -->
+<div id="ed" hidden><div class="ed-caja" role="dialog" aria-modal="true" aria-labelledby="ed-tit"><h2 id="ed-tit"></h2><div id="ed-cuerpo"></div><div id="ed-botones"></div></div></div>
+
+<!-- Modo anotación -->
+<div id="anota" hidden role="dialog" aria-modal="true" aria-labelledby="an-titulo">
+  <div class="an-sup">
+    <strong id="an-titulo">Anotar sobre la vista</strong>
+    <input id="an-nota" type="text" maxlength="160" placeholder="Nota de la visita (aparece en el rótulo de la imagen)" aria-label="Nota de la visita">
+    <button class="btn" id="an-cerrar" type="button">Cerrar</button>
+  </div>
+  <div class="an-zona" id="an-zona"><canvas id="lz" aria-label="Vista para anotar"></canvas><input id="lz-texto" type="text" hidden aria-label="Texto de la anotación"></div>
+  <div class="an-inf">
+    <div class="grupo" role="group" aria-label="Herramienta">
+      <button class="herr-an" data-h="lapiz" type="button" aria-pressed="true" title="Lápiz" aria-label="Lápiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></button>
+      <button class="herr-an" data-h="flecha" type="button" aria-pressed="false" title="Flecha" aria-label="Flecha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M10 5h9v9"/></svg></button>
+      <button class="herr-an" data-h="circulo" type="button" aria-pressed="false" title="Círculo" aria-label="Círculo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="9" ry="7"/></svg></button>
+      <button class="herr-an" data-h="texto" type="button" aria-pressed="false" title="Texto" aria-label="Texto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></button>
+    </div>
+    <div class="grupo" role="group" aria-label="Color">
+      <button class="color" type="button" style="--c:#d32f2f" data-c="#d32f2f" aria-pressed="true" aria-label="Rojo" title="Rojo"></button>
+      <button class="color" type="button" style="--c:#f5b700" data-c="#f5b700" aria-pressed="false" aria-label="Amarillo" title="Amarillo"></button>
+      <button class="color" type="button" style="--c:#2e9e44" data-c="#2e9e44" aria-pressed="false" aria-label="Verde" title="Verde"></button>
+      <button class="color" type="button" style="--c:#1976d2" data-c="#1976d2" aria-pressed="false" aria-label="Azul" title="Azul"></button>
+      <button class="color" type="button" style="--c:#ffffff" data-c="#ffffff" aria-pressed="false" aria-label="Blanco" title="Blanco"></button>
+    </div>
+    <div class="grupo" role="group" aria-label="Grosor">
+      <button class="herr-an" data-g="3" type="button" aria-pressed="false" title="Trazo fino">Fino</button>
+      <button class="herr-an" data-g="6" type="button" aria-pressed="true" title="Trazo grueso">Grueso</button>
+    </div>
+    <div class="grupo">
+      <button class="herr-an" id="an-deshacer" type="button" title="Deshacer el último trazo">Deshacer</button>
+      <button class="herr-an" id="an-limpiar" type="button" title="Borrar todos los trazos">Borrar todo</button>
+    </div>
+    <div class="an-acc">
+      <button class="btn" id="an-imprimir" type="button">Imprimir o PDF</button>
+      <button class="btn" id="an-compartir" type="button" hidden>Compartir</button>
+      <button class="btn prim" id="an-descargar" type="button">Descargar imagen</button>
+    </div>
+  </div>
+</div>
+<div id="imprimir"><img id="imp-img" alt="Vista anotada"></div>
+
+<div id="xr" hidden>
+  <canvas id="camerafeed"></canvas>
+  <div id="hud" role="status">
+    <p id="estado">Cargando…</p>
+    <div class="fila">
+      <button class="boton" id="xr-gps" type="button" aria-pressed="false">Mi ubicación</button>
+      <button class="boton" id="xr-salir" type="button">Salir</button>
+    </div>
+  </div>
+</div>
+
+<script src="motor.js"></script>
+<script src="visor.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# Visor geológico
+
+La superficie principal es el terreno. El fondo oscuro de la maqueta distingue la geometría y la ortofoto de los controles. El plano conserva el blanco del original. El azul identifica controles activos y los colores de campo conservan su significado en los dos modos. La escala gráfica solo corresponde al plano 2D. Una barra blanca contiene la marca, el proyecto y los controles de revisión. Capas, puntos y ficha comparten un panel lateral en escritorio e inferior en celular. Los nombres y valores se leen con tipografía sans y cifras tabulares. Los instrumentos incluyen texto accesible y foco visible.
