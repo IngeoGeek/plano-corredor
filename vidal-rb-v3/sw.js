@@ -1,9 +1,9 @@
 // Vidal RB: guarda la página para usarla sin internet. Lee config.js; no hace falta editarlo.
 // Prefijo de caché propio: otras maquetas del mismo dominio (ingeogeek.github.io) no se borran entre sí.
-importScripts('config.js');
+importScripts('config.js?v=3.2');
 const C = self.PLANO, PREFIJO = 'vidalrb3-v', CACHE = `${PREFIJO}${C.version}`, MARCA = `vidalrb3-marca-v${C.version}`;
 const A = C.archivos;
-const BASE = ['./', 'index.html','visor.js','motor.js','base.css','visor.css', 'config.js', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png',
+const BASE = ['./', 'index.html','visor.js?v=3.2','motor.js?v=3.2','base.css?v=3.2','visor.css?v=3.2', 'config.js?v=3.2', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png',
   'lib/model-viewer.min.js', 'lib/openseadragon.min.js', A.modelo, C.relieve.imagen, A.plano2d]
   .concat([A.modelo_iphone, A.poster, C.pie && C.pie.logo].filter(Boolean))
   .concat((C.etiquetas || []).map((e) => e.archivo))
